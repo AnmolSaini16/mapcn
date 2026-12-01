@@ -9,7 +9,7 @@
       "title": "Map",
       "description": "A MapLibre-powered map component with markers, popups, tooltips, routes, and controls.",
       "dependencies": [
-        "maplibre-gl@^6",
+        "maplibre-gl@^6.12.0",
         "lucide-react"
       ],
       "registryDependencies": [],
