@@ -61,8 +61,6 @@ mapcn is free and open source, supported by sponsors.
       <img src="public/sponsors/uiable.svg" alt="UIAble" width="200" />
     </picture>
   </a>
-  <br />
-  <sub>50% off with code <code>MAP50</code> until December 5, 2026</sub>
 </td>
 </tr>
 </table>
