@@ -352,6 +352,7 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
           container: containerRef.current,
           style: initialStyle,
           renderWorldCopies: false,
+          // Native attribution relies on the HTML allowlist in MapLibre >= 6.12.0.
           attributionControl: {
             compact: true,
           },
