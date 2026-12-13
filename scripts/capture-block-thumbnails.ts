@@ -27,6 +27,9 @@ const showcaseMaps: ShowcaseMap[] = [
   { name: "arcs", path: "/docs/arcs", index: 1 },
   { name: "clusters", path: "/docs/clusters", zoom: -0.4 },
   { name: "geojson-overlay", path: "/docs/geojson", index: 1 },
+  // Set the example to spacing 2.2 and size 0.5 while capturing, so dots stay
+  // apart at tile size.
+  { name: "dot-map", path: "/docs/dot-map", index: 2, zoom: 0.2 },
   {
     name: "marker-popup",
     path: "/docs/markers",

@@ -27,6 +27,10 @@
     "width": 584,
     "height": 380
   },
+  "dot-map": {
+    "width": 734,
+    "height": 418
+  },
   "geojson-overlay": {
     "width": 734,
     "height": 420

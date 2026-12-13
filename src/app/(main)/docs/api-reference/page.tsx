@@ -34,6 +34,7 @@ const anatomyCode = `<Map>
 
   <MapArc data={...} />
   <MapGeoJSON data={...} />
+  <MapDots data={...} />
   <MapClusterLayer data={...} />
 </Map>`;
 
@@ -839,6 +840,59 @@ export default function ApiReferencePage() {
               name: "beforeId",
               type: "string",
               description: "Insert the layers before this layer id.",
+            },
+          ]}
+        />
+      </DocsSection>
+
+      {/* MapDots */}
+      <DocsSection title="MapDots">
+        <p>
+          Fills GeoJSON polygons with evenly spaced dots, flat or on a globe
+          when <DocsCode>Map</DocsCode> has a globe{" "}
+          <DocsCode>projection</DocsCode> prop. Must be used inside{" "}
+          <DocsCode>Map</DocsCode>, typically with the{" "}
+          <DocsCode>blank</DocsCode> prop. Supports a generic type parameter for
+          typed feature properties:{" "}
+          <DocsCode>{"MapDots<MyProperties>"}</DocsCode>.
+        </p>
+        <DocsPropTable
+          props={[
+            {
+              name: "data",
+              type: "GeoJSON.FeatureCollection",
+              description:
+                "Polygon features to fill with dots. Each dot keeps its feature's properties.",
+            },
+            {
+              name: "id",
+              type: "string",
+              default: "auto",
+              description: "Id prefix for the underlying source/layer.",
+            },
+            {
+              name: "spacing",
+              type: "number",
+              default: "2.5",
+              description:
+                "Distance between dots in degrees, above 0. Lower is denser.",
+            },
+            {
+              name: "size",
+              type: "number",
+              default: "0.55",
+              description: "Dot diameter relative to the spacing, from 0 to 1.",
+            },
+            {
+              name: "paint",
+              type: "FillLayerSpecification['paint']",
+              description:
+                "Paint for the dots, merged over a theme-aware fill-color default. Values can be MapLibre expressions.",
+            },
+            {
+              name: "beforeId",
+              type: "string",
+              description: "Insert the dots before this layer id.",
             },
           ]}
         />

@@ -87,6 +87,14 @@ const groups: {
     },
   },
   {
+    title: "Dot Map",
+    docs: "/docs/dot-map",
+    exports: {
+      MapDots:
+        "Fills GeoJSON polygons (a FeatureCollection object, fetched in the parent) with a straight grid of round dots, set by `spacing` and `size`. Small countries can fall between dots; use `MapGeoJSON` when every one must show. Dots keep their feature's properties for `paint` (fill paint) expressions. Follows the Map's projection, flat or globe. Pair with `<Map blank>`.",
+    },
+  },
+  {
     title: "Clusters",
     docs: "/docs/clusters",
     exports: {

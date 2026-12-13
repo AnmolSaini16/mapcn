@@ -66,6 +66,7 @@ Everything is imported from `@/components/ui/map`:
 - **Routes:** `MapRoute`, `RouteProgress`, `RouteMarker`
 - **Arcs:** `MapArc`
 - **GeoJSON:** `MapGeoJSON`
+- **Dot Map:** `MapDots`
 - **Clusters:** `MapClusterLayer`
 <!-- /generated:components -->
 
