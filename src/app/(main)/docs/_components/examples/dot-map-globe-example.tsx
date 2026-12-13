@@ -48,7 +48,7 @@ export function DotMapGlobeExample() {
       >
         {world && (
           <>
-            <MapDots data={world} spacing={1.5} />
+            <MapDots data={world} spacing={2} size={0.5} />
             <MapArc
               data={arcs}
               curvature={0.3}

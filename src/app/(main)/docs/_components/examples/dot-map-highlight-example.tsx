@@ -8,7 +8,7 @@ import { useWorldData } from "@/lib/use-world-data";
 
 const colors = {
   light: { highlight: "#171717", base: "#b5b5b5" },
-  dark: { highlight: "#fafafa", base: "#363636" },
+  dark: { highlight: "#d4d4d4", base: "#363636" },
 };
 
 export function DotMapHighlightExample() {

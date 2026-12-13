@@ -873,14 +873,14 @@ export default function ApiReferencePage() {
             {
               name: "spacing",
               type: "number",
-              default: "2.5",
+              default: "3",
               description:
                 "Distance between dots in degrees, above 0. Lower is denser.",
             },
             {
               name: "size",
               type: "number",
-              default: "0.55",
+              default: "0.6",
               description: "Dot diameter relative to the spacing, from 0 to 1.",
             },
             {

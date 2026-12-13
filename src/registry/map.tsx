@@ -2729,9 +2729,9 @@ type MapDotsProps<
   data: GeoJSON.FeatureCollection<GeoJSON.Geometry, P>;
   /** Optional unique identifier prefix for the source/layer. Auto-generated if not provided. */
   id?: string;
-  /** Distance between dots in degrees, above 0. Lower is denser. (default: 2.5) */
+  /** Distance between dots in degrees, above 0. Lower is denser. (default: 3) */
   spacing?: number;
-  /** Dot diameter relative to the spacing, from 0 to 1. (default: 0.55) */
+  /** Dot diameter relative to the spacing, from 0 to 1. (default: 0.6) */
   size?: number;
   /** MapLibre fill paint, merged on top of a theme-aware neutral `fill-color`. */
   paint?: MapDotsPaint;
@@ -2751,8 +2751,8 @@ const DOT_COLORS = {
 function MapDots<P extends GeoJSON.GeoJsonProperties>({
   data,
   id: propId,
-  spacing = 2.5,
-  size = 0.55,
+  spacing = 3,
+  size = 0.6,
   paint,
   beforeId,
 }: MapDotsProps<P>) {
