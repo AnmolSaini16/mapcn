@@ -117,7 +117,7 @@ function Section({
     >
       <h2
         id={`${id}-heading`}
-        className="text-foreground text-center text-3xl font-semibold tracking-tight text-balance md:text-4xl"
+        className="text-foreground text-center text-2xl font-semibold tracking-tight text-balance md:text-3xl"
       >
         {title}
       </h2>
@@ -136,7 +136,7 @@ const faqs = [
   {
     question: "What do I need to send?",
     answer:
-      "Your company name exactly as you want it written, an SVG logo (plus a dark-mode version if it needs one), and the link it should point to. A monochrome logo works best. Colour is fine too: it shows in grey to match the site, and in full colour on hover.",
+      "Your company name exactly as you want it written, an SVG logo (plus a dark-mode version if it needs one), and the link it should point to. Monochrome and colour logos both work, and yours is shown in its original colours.",
   },
   {
     question: "When does my logo go live?",
@@ -152,6 +152,6 @@ const faqs = [
   {
     question: "How do I measure results?",
     answer:
-      "Every sponsor link carries ref=mapcn.dev and UTM tags, so visits from mapcn show up in your own analytics.",
+      "Every sponsor link carries ref=mapcn.dev, so visits from mapcn show up in your own analytics.",
   },
 ];

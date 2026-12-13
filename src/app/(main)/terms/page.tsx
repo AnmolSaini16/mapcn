@@ -133,8 +133,8 @@ export default function Page() {
               <p>
                 You confirm you have the right to use the logo and name you
                 send, and you allow us to show them on mapcn.dev and in the
-                README while your sponsorship is active. Logos are shown in grey
-                to match the site, and in full colour on hover.
+                README while your sponsorship is active. Logos are shown in
+                their original colours.
               </p>
 
               <h3>Changes</h3>
@@ -159,8 +159,8 @@ export default function Page() {
                 to count page views and a few actions, like copying an install
                 command or clicking a sponsor link. It doesn&apos;t set cookies,
                 and the events we send don&apos;t include personal information.
-                Sponsor links carry ref and UTM tags so sponsors can see a visit
-                came from mapcn. Nothing about you is added to them.
+                Sponsor links carry a ref tag so sponsors can see a visit came
+                from mapcn. Nothing about you is added to them.
               </p>
 
               <h3>Hosting and third-party services</h3>

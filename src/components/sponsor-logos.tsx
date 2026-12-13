@@ -52,13 +52,13 @@ export function DocsSponsors({ className }: { className?: string }) {
       <Link
         href="/sponsors"
         className={cn(
-          "bg-muted/60 hover:bg-muted dark:bg-muted/30 dark:hover:bg-muted/50 -ml-3 block rounded-xl px-3 py-3 transition-colors focus-visible:-outline-offset-2",
+          "bg-muted/60 hover:bg-muted dark:bg-muted/30 dark:hover:bg-muted/50 block rounded-xl px-3 py-3 transition-colors focus-visible:-outline-offset-2 xl:-ml-3",
           className,
         )}
       >
         <span className="block text-sm font-medium">Sponsor mapcn</span>
         <span className="text-muted-foreground mt-1.5 block text-xs leading-relaxed">
-          Reach developers building with mapcn.
+          Support the project and reach developers.
         </span>
       </Link>
     );

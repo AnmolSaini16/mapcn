@@ -165,7 +165,7 @@ const assetChecklist = [
   {
     title: "Your logo",
     detail:
-      "An SVG, monochrome if you have one. Colour works too: it shows in grey to match the site, and in full colour on hover.",
+      "An SVG, in monochrome or colour. It's shown in its original colours.",
   },
   {
     title: "A dark mode version",
@@ -174,8 +174,7 @@ const assetChecklist = [
   },
   {
     title: "Your link",
-    detail:
-      "Where your logo should point. ref=mapcn.dev and UTM tags are added for you.",
+    detail: "Where your logo should point. ref=mapcn.dev is added for you.",
   },
   {
     title: "Your X handle",
