@@ -1287,7 +1287,7 @@ type RouteContextValue = {
   /** The traveled slice of the route. Empty when `progress` is unset. */
   traveled: [number, number][];
   progress: number | undefined;
-  /** Base line style, with `active` overrides already applied. */
+  /** Base line style. Child layers inherit it. */
   color: string;
   width: number;
   opacity: number;
@@ -1336,18 +1336,10 @@ type MapRouteProps = {
    */
   progress?: number;
   /**
-   * Marks this route as the selected one: it moves above sibling routes and
-   * switches to the `active*` styles below. (default: false)
+   * Marks this route as the selected one, which moves it above sibling routes.
+   * (default: false)
    */
   active?: boolean;
-  /** Line color while `active`. Falls back to `color`. */
-  activeColor?: string;
-  /** Line width while `active`. Falls back to `width`. */
-  activeWidth?: number;
-  /** Line opacity while `active`. Falls back to `opacity`. */
-  activeOpacity?: number;
-  /** Dash pattern while `active`. Falls back to `dashArray`. */
-  activeDashArray?: [number, number];
   /** Optional MapLibre layer id to insert the route layers before (z-order control). */
   beforeId?: string;
   /** Callback when the route line is clicked */
@@ -1371,10 +1363,6 @@ function MapRoute({
   dashArray,
   progress,
   active = false,
-  activeColor,
-  activeWidth,
-  activeOpacity,
-  activeDashArray,
   beforeId,
   onClick,
   onMouseEnter,
@@ -1388,16 +1376,13 @@ function MapRoute({
   const sourceId = `route-source-${id}`;
   const layerId = `route-layer-${id}`;
   const [ready, setReady] = useState(false);
+  const latestRef = useRef({ onClick, onMouseEnter, onMouseLeave });
+  latestRef.current = { onClick, onMouseEnter, onMouseLeave };
 
   // Callers often pass `data?.coordinates ?? []`, a fresh array each render.
   // Collapse empties to one shared instance so nothing downstream re-runs.
   const coordinates =
     coordinatesProp.length > 0 ? coordinatesProp : EMPTY_COORDINATES;
-
-  const resolvedColor = active ? (activeColor ?? color) : color;
-  const resolvedWidth = active ? (activeWidth ?? width) : width;
-  const resolvedOpacity = active ? (activeOpacity ?? opacity) : opacity;
-  const resolvedDashArray = active ? (activeDashArray ?? dashArray) : dashArray;
 
   const measure = useMemo(() => measureRoute(coordinates), [coordinates]);
   const traveled = useMemo(
@@ -1454,10 +1439,10 @@ function MapRoute({
         source: sourceId,
         layout: { "line-join": "round", "line-cap": "round" },
         paint: {
-          "line-color": resolvedColor,
-          "line-width": resolvedWidth,
-          "line-opacity": resolvedOpacity,
-          ...(resolvedDashArray && { "line-dasharray": resolvedDashArray }),
+          "line-color": color,
+          "line-width": width,
+          "line-opacity": opacity,
+          ...(dashArray && { "line-dasharray": dashArray }),
         },
       },
       resolveBeforeId(map, beforeId),
@@ -1499,19 +1484,11 @@ function MapRoute({
   useEffect(() => {
     if (!isLoaded || !map || !map.getLayer(layerId)) return;
 
-    map.setPaintProperty(layerId, "line-color", resolvedColor);
-    map.setPaintProperty(layerId, "line-width", resolvedWidth);
-    map.setPaintProperty(layerId, "line-opacity", resolvedOpacity);
-    map.setPaintProperty(layerId, "line-dasharray", resolvedDashArray);
-  }, [
-    isLoaded,
-    map,
-    layerId,
-    resolvedColor,
-    resolvedWidth,
-    resolvedOpacity,
-    resolvedDashArray,
-  ]);
+    map.setPaintProperty(layerId, "line-color", color);
+    map.setPaintProperty(layerId, "line-width", width);
+    map.setPaintProperty(layerId, "line-opacity", opacity);
+    map.setPaintProperty(layerId, "line-dasharray", dashArray);
+  }, [isLoaded, map, layerId, color, width, opacity, dashArray]);
 
   // Raise the active route (and anything it owns) above its siblings. With a
   // `beforeId` it moves to the top of the group below that layer instead.
@@ -1560,15 +1537,15 @@ function MapRoute({
     if (!isLoaded || !map || !interactive) return;
 
     const handleClick = () => {
-      onClick?.();
+      latestRef.current.onClick?.();
     };
     const handleMouseEnter = () => {
       map.getCanvas().style.cursor = "pointer";
-      onMouseEnter?.();
+      latestRef.current.onMouseEnter?.();
     };
     const handleMouseLeave = () => {
       map.getCanvas().style.cursor = "";
-      onMouseLeave?.();
+      latestRef.current.onMouseLeave?.();
     };
 
     map.on("click", layerId, handleClick);
@@ -1579,16 +1556,9 @@ function MapRoute({
       map.off("click", layerId, handleClick);
       map.off("mouseenter", layerId, handleMouseEnter);
       map.off("mouseleave", layerId, handleMouseLeave);
+      map.getCanvas().style.cursor = "";
     };
-  }, [
-    isLoaded,
-    map,
-    layerId,
-    onClick,
-    onMouseEnter,
-    onMouseLeave,
-    interactive,
-  ]);
+  }, [isLoaded, map, layerId, interactive]);
 
   const contextValue = useMemo(
     () => ({
@@ -1597,10 +1567,10 @@ function MapRoute({
       coordinates,
       traveled,
       progress,
-      color: resolvedColor,
-      width: resolvedWidth,
-      opacity: resolvedOpacity,
-      dashArray: resolvedDashArray,
+      color,
+      width,
+      opacity,
+      dashArray,
       beforeId,
       pointAt,
       registerLayer,
@@ -1611,10 +1581,10 @@ function MapRoute({
       coordinates,
       traveled,
       progress,
-      resolvedColor,
-      resolvedWidth,
-      resolvedOpacity,
-      resolvedDashArray,
+      color,
+      width,
+      opacity,
+      dashArray,
       beforeId,
       pointAt,
       registerLayer,

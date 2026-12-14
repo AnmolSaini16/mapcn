@@ -54,8 +54,9 @@ export default function RoutesPage() {
       <DocsSection title="Route Planning">
         <p>
           Render one <DocsCode>MapRoute</DocsCode> per option and mark the
-          selected one <DocsCode>active</DocsCode>, it moves on top and uses the{" "}
-          <DocsCode>active*</DocsCode> styles. Click a line or a row to switch.
+          selected one <DocsCode>active</DocsCode> to move it on top. Style it
+          with the usual <DocsCode>width</DocsCode> and{" "}
+          <DocsCode>opacity</DocsCode> props. Click a line or a row to switch.
         </p>
         <ComponentPreview code={osrmRouteSource} height="500px">
           <OsrmRouteExample />

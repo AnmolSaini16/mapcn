@@ -7,36 +7,12 @@ import {
 } from "../_components/docs";
 import { TextLink } from "@/components/text-link";
 import { CodeBlock } from "../_components/code-block";
+import { mapAnatomy } from "@/lib/map-anatomy";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "API Reference",
 };
-
-const anatomyCode = `<Map>
-  <MapMarker longitude={...} latitude={...}>
-    <MarkerContent>
-      <MarkerLabel />
-    </MarkerContent>
-    <MarkerPopup />
-    <MarkerTooltip />
-  </MapMarker>
-
-  <MapPopup longitude={...} latitude={...} />
-  <MapControls />
-
-  <MapRoute coordinates={...} progress={...}>
-    <RouteProgress />
-    <RouteMarker at="progress">
-      <MarkerContent />
-    </RouteMarker>
-  </MapRoute>
-
-  <MapArc data={...} />
-  <MapGeoJSON data={...} />
-  <MapDots data={...} />
-  <MapClusterLayer data={...} />
-</Map>`;
 
 const useMapCode = `const { map, isLoaded, resolvedTheme } = useMap();`;
 
@@ -61,11 +37,13 @@ export default function ApiReferencePage() {
       </DocsNote>
 
       <DocsSection title="Component Anatomy">
-        <p>
-          All parts of the component that you can use and combine to build your
-          map.
-        </p>
-        <CodeBlock code={anatomyCode} showCopyButton={false} />
+        <p>Build your map from these parts.</p>
+        <CodeBlock
+          code={mapAnatomy}
+          language="text"
+          showCopyButton={false}
+          showLineNumbers={false}
+        />
       </DocsSection>
 
       {/* Map */}
@@ -486,7 +464,7 @@ export default function ApiReferencePage() {
           <DocsCode>progress</DocsCode> marks how far along the route you are;
           add a <DocsCode>RouteProgress</DocsCode> child to draw that portion.
           Mark one route <DocsCode>active</DocsCode> to raise it above its
-          siblings with the <DocsCode>active*</DocsCode> styles.
+          siblings.
         </p>
         <DocsPropTable
           props={[
@@ -537,31 +515,7 @@ export default function ApiReferencePage() {
               type: "boolean",
               default: "false",
               description:
-                "Marks this route as the selected one: it moves above sibling routes and switches to the active* styles.",
-            },
-            {
-              name: "activeColor",
-              type: "string",
-              default: "color",
-              description: "Line color while active.",
-            },
-            {
-              name: "activeWidth",
-              type: "number",
-              default: "width",
-              description: "Line width while active.",
-            },
-            {
-              name: "activeOpacity",
-              type: "number",
-              default: "opacity",
-              description: "Line opacity while active.",
-            },
-            {
-              name: "activeDashArray",
-              type: "[number, number]",
-              default: "dashArray",
-              description: "Dash pattern while active.",
+                "Marks this route as the selected one, which moves it above sibling routes.",
             },
             {
               name: "beforeId",

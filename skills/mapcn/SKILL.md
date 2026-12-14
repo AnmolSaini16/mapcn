@@ -1,6 +1,6 @@
 ---
 name: mapcn
-description: "Build maps in React with mapcn, themeable shadcn-style map components on MapLibre GL and Tailwind CSS. Use when the user wants to add, customize or theme a map: markers, popups, tooltips, routes, arcs, GeoJSON or choropleth layers, clusters, a globe, custom basemap styles or light/dark theming, or a full map page (analytics dashboard, delivery tracker, store locator) in a React, Next.js or Vite project using shadcn/ui or Tailwind. Also use when they ask where a map would fit in their app."
+description: "Build maps in React with mapcn, themeable shadcn-style map components on MapLibre GL and Tailwind CSS. Use when the user wants to add, customize or theme a map: markers, popups, tooltips, routes, arcs, GeoJSON or choropleth layers, dot maps, clusters, a globe, custom basemap styles or light/dark theming, or a full map page (analytics dashboard, delivery tracker, store locator) in a React, Next.js or Vite project using shadcn/ui or Tailwind. Also use when they ask where a map would fit in their app."
 ---
 
 # mapcn
@@ -49,7 +49,7 @@ Never write or paste `map.tsx` by hand. If the CLI fails, read https://mapcn.dev
 ## Basemap Selection
 
 - Use `<Map>` without `blank` for the default free CARTO basemap tiles. This is best for store locators, delivery tracking, logistics maps, address maps, and any UI where users need streets, place labels, or geographic context.
-- Use `<Map blank>` for a transparent, tile-less canvas. Used alone it renders nothing; add your own layers such as `MapGeoJSON`, `MapArc`, markers, clusters, or custom MapLibre layers. Globes get a tinted sphere. This is best for choropleths, arc maps, dot maps, dashboards, and data visualizations where the data should define the geography.
+- Use `<Map blank>` for a transparent, tile-less canvas. Used alone it renders nothing; add your own layers such as `MapGeoJSON`, `MapDots`, `MapArc`, markers, clusters, or custom MapLibre layers. Globes get a tinted sphere. This is best for choropleths, arc maps, dot maps, dashboards, and data visualizations where the data should define the geography.
 - If the user wants a blank map with only countries or country borders, use `<Map blank>` with `<MapGeoJSON data={WORLD_GEOJSON} />`. For world countries, a Natural Earth GeoJSON source works well: `https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_admin_0_countries.geojson`. Users can also provide their own GeoJSON URL or GeoJSON object to `MapGeoJSON`.
 - Use the `styles` prop for custom MapLibre-compatible style URLs or style objects, for example MapTiler, OpenFreeMap, CARTO, or a self-hosted style. Explicit `styles` override `blank`.
 <!-- /generated:basemap -->
@@ -59,15 +59,23 @@ Never write or paste `map.tsx` by hand. If the CLI fails, read https://mapcn.dev
 Everything is imported from `@/components/ui/map`:
 
 <!-- generated:components -->
-- **Map:** `Map`, `useMap`
-- **Controls:** `MapControls`
-- **Markers:** `MapMarker`, `MarkerContent`, `MarkerPopup`, `MarkerTooltip`, `MarkerLabel`
-- **Popups:** `MapPopup`
-- **Routes:** `MapRoute`, `RouteProgress`, `RouteMarker`
-- **Arcs:** `MapArc`
-- **GeoJSON:** `MapGeoJSON`
-- **Dot Map:** `MapDots`
-- **Clusters:** `MapClusterLayer`
+```text
+Map
+├── MapMarker
+│   ├── MarkerContent
+│   │   └── MarkerLabel
+│   ├── MarkerPopup
+│   └── MarkerTooltip
+├── MapPopup
+├── MapRoute
+│   ├── RouteProgress
+│   └── RouteMarker
+├── MapArc
+├── MapGeoJSON
+├── MapDots
+├── MapClusterLayer
+└── MapControls
+```
 <!-- /generated:components -->
 
 ## References
@@ -76,4 +84,4 @@ Read only what the task needs. Reading this from a URL instead of an installed s
 
 - `references/components.md`: every export with what it's for, its docs page and links to example source
 - `references/blocks.md`: each block, what it shows, the files it adds and its install command
-- `references/patterns.md`: controlled viewport, fly-to, route fetching, custom layers, large datasets, Web Worker and CSP
+- `references/patterns.md`: controlled viewport, fly-to, route fetching, custom layers, large datasets, blank maps, Web Worker and CSP

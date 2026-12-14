@@ -39,8 +39,11 @@ export default function DotMapPage() {
       <DocsSection title="Highlight Countries">
         <p>
           Each dot keeps its feature&apos;s properties. Use a{" "}
-          <DocsCode>match</DocsCode> expression in <DocsCode>paint</DocsCode> to
-          pick out countries. Small countries can fall between dots, so use{" "}
+          <TextLink href="https://maplibre.org/maplibre-style-spec/expressions/#match">
+            match expression
+          </TextLink>{" "}
+          in <DocsCode>paint</DocsCode> to pick out countries. Small countries
+          can fall between dots, so use{" "}
           <TextLink href="/docs/geojson">MapGeoJSON</TextLink> when every
           country needs to show.
         </p>

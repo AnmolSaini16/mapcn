@@ -79,6 +79,11 @@
             "description": "GeoJSON sources and layers for custom map data."
           },
           {
+            "title": "Dot Map",
+            "href": "/docs/dot-map",
+            "description": "GeoJSON polygons filled with a grid of dots."
+          },
+          {
             "title": "Clusters",
             "href": "/docs/clusters",
             "description": "Clustered point layers for dense datasets."

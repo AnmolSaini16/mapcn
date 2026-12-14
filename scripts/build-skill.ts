@@ -3,7 +3,12 @@ import fs from "fs";
 import path from "path";
 
 import registry from "../registry.json";
-import { createBasemapMarkdown, type RegistryItem } from "@/lib/llm-content";
+import {
+  createAnatomyMarkdown,
+  createBasemapMarkdown,
+  type RegistryItem,
+} from "@/lib/llm-content";
+import { mapAnatomy } from "@/lib/map-anatomy";
 
 // SKILL.md and references/patterns.md are hand-written. This script fills the
 // generated sections of SKILL.md and rewrites the generated reference files.
@@ -75,7 +80,7 @@ const groups: {
     docs: "/docs/arcs",
     exports: {
       MapArc:
-        "Curved lines between origin/destination pairs (flights, trade lanes), with hover and click events.",
+        "Curved lines between origin/destination pairs (flights, trade lanes), with `paint` (line paint), `hoverPaint` and hover and click events.",
     },
   },
   {
@@ -139,14 +144,28 @@ function checkExportsCovered() {
   const exported = getMapExports();
   const missing = exported.filter((name) => !documented.has(name));
   const stale = [...documented].filter((name) => !exported.includes(name));
-  if (missing.length || stale.length) {
+  const tree: string[] = mapAnatomy.match(/\w+/g) ?? [];
+  const notInTree = exported.filter(
+    (name) => name !== "useMap" && !tree.includes(name),
+  );
+  const staleInTree = tree.filter((name) => !exported.includes(name));
+  if (
+    missing.length ||
+    stale.length ||
+    notInTree.length ||
+    staleInTree.length
+  ) {
     throw new Error(
       [
         missing.length && `Undocumented exports: ${missing.join(", ")}`,
         stale.length && `Documented but not exported: ${stale.join(", ")}`,
+        notInTree.length && `Not in the anatomy tree: ${notInTree.join(", ")}`,
+        staleInTree.length &&
+          `In the anatomy tree but not exported: ${staleInTree.join(", ")}`,
       ]
         .filter(Boolean)
-        .join("\n") + "\nUpdate `groups` in scripts/build-skill.ts.",
+        .join("\n") +
+        "\nUpdate `groups` in scripts/build-skill.ts and src/lib/map-anatomy.ts.",
     );
   }
 }
@@ -162,17 +181,6 @@ function fillSection(source: string, name: string, content: string) {
     pattern,
     (_, open, close) => `${open}\n${content.trim()}\n${close}`,
   );
-}
-
-function createComponentList() {
-  return groups
-    .map(
-      (g) =>
-        `- **${g.title}:** ${Object.keys(g.exports)
-          .map((name) => `\`${name}\``)
-          .join(", ")}`,
-    )
-    .join("\n");
 }
 
 function createComponentsMarkdown() {
@@ -268,7 +276,7 @@ function main() {
   const skillPath = path.join(SKILL_DIR, "SKILL.md");
   let skill = fs.readFileSync(skillPath, "utf8");
   skill = fillSection(skill, "basemap", createBasemapMarkdown());
-  skill = fillSection(skill, "components", createComponentList());
+  skill = fillSection(skill, "components", createAnatomyMarkdown());
   fs.writeFileSync(skillPath, skill);
 
   fs.writeFileSync(

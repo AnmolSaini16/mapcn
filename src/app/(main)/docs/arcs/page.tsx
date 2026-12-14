@@ -1,4 +1,5 @@
 import { DocsLayout, DocsSection, DocsCode } from "../_components/docs";
+import { TextLink } from "@/components/text-link";
 import { ComponentPreview } from "../_components/component-preview";
 import { ArcExample } from "../_components/examples/arc-example";
 import { InteractiveArcExample } from "../_components/examples/interactive-arc-example";
@@ -45,9 +46,12 @@ export default function ArcsPage() {
         <p>
           Combine <DocsCode>hoverPaint</DocsCode> with{" "}
           <DocsCode>onHover</DocsCode> to highlight an arc and surface details
-          in a <DocsCode>MapPopup</DocsCode>. Use a <DocsCode>match</DocsCode>{" "}
-          expression on <DocsCode>line-color</DocsCode> to style arcs by
-          category. Here, air and sea lanes are styled differently.
+          in a <DocsCode>MapPopup</DocsCode>. Use a{" "}
+          <TextLink href="https://maplibre.org/maplibre-style-spec/expressions/#match">
+            match expression
+          </TextLink>{" "}
+          on <DocsCode>line-color</DocsCode> to style arcs by category. Here,
+          air and sea lanes are styled differently.
         </p>
         <ComponentPreview code={interactiveArcSource}>
           <InteractiveArcExample />

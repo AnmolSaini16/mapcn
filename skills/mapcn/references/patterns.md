@@ -88,13 +88,46 @@ When the theme changes, the basemap style reloads and `isLoaded` drops to `false
 - For thousands of styled points or shapes, use a `MapGeoJSON` layer or a custom `circle` layer. Keep DOM markers for the handful that need rich content.
 - Memoize the data you pass in (`useMemo`), so React doesn't rebuild the source on every render.
 
-## Choropleth or data-only maps
+## Blank maps
 
-Use `<Map blank>` with `MapGeoJSON`. Join your metric onto feature properties and color with a MapLibre expression in the fill paint, for example `["interpolate", ["linear"], ["get", "value"], 0, "#e5e7eb", 100, "#1d4ed8"]`. The `choropleth` block is a complete version with a legend and hover tooltip.
+`<Map blank>` removes the street basemap and leaves an empty canvas. Use it when the data is the map: choropleths, dot maps, world arcs and dashboards. Keep the default basemap when people need streets or place names.
+
+A blank map shows nothing until you add layers. Draw the land first, then put data on top:
+
+- **Land:** `MapGeoJSON` for filled shapes, or `MapDots` for a dotted look.
+- **On top:** `MapArc`, `MapMarker`, `MapPopup`, `MapClusterLayer` and `MapControls`.
+
+```tsx
+<Map blank center={[10, 25]}>
+  <MapGeoJSON data={countries} />
+  <MapArc data={arcs} />
+</Map>
+```
+
+Layers stack in the order they mount. If you fetch the land, render the layers on top only once it has loaded, or the land will cover them.
+
+`MapRoute` works too, but routes follow roads, so they usually need the street basemap.
+
+To color areas by value, join your metric onto the feature properties and use a MapLibre expression for `fill-color`. Pass it to `fillPaint` on `MapGeoJSON`, or `paint` on `MapDots`. Keep the `coalesce`, or areas without a value turn black:
+
+```tsx
+<MapGeoJSON
+  data={countries}
+  fillPaint={{
+    "fill-color": [
+      "interpolate", ["linear"], ["coalesce", ["get", "value"], 0],
+      0, "#e5e7eb",
+      100, "#1d4ed8",
+    ],
+  }}
+/>
+```
+
+For full versions, see the `choropleth` block (legend and hover tooltip) and the `realtime-visitors` block (dot globe with markers).
 
 ## Globe
 
-`<Map projection={{ type: "globe" }} />`. It pairs well with arcs and heatmaps at low zoom.
+`<Map projection={{ type: "globe" }} />`. It pairs well with arcs, dot maps and heatmaps at low zoom.
 
 ## Next.js
 

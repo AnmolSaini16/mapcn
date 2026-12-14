@@ -78,10 +78,8 @@ export function OsrmRouteExample() {
             coordinates={route.coordinates}
             active={index === selectedIndex}
             color={routeColor}
-            width={5}
-            opacity={inactiveOpacity}
-            activeWidth={6}
-            activeOpacity={1}
+            width={index === selectedIndex ? 6 : 5}
+            opacity={index === selectedIndex ? 1 : inactiveOpacity}
             onClick={() => setSelectedIndex(index)}
           />
         ))}

@@ -1,9 +1,4 @@
-import {
-  DocsLayout,
-  DocsSection,
-  DocsCode,
-  DocsNote,
-} from "../_components/docs";
+import { DocsLayout, DocsSection, DocsCode } from "../_components/docs";
 import { TextLink } from "@/components/text-link";
 import { ComponentPreview } from "../_components/component-preview";
 import { BasicMapExample } from "../_components/examples/basic-map-example";
@@ -54,21 +49,16 @@ export default function BasicMapPage() {
 
       <DocsSection title="Blank Basemap">
         <p>
-          The <DocsCode>blank</DocsCode> prop swaps the default street basemap
-          for a transparent, tile-less canvas - perfect for data visualizations
-          where you draw your own layers instead of showing streets and labels.
+          Keep the default basemap when people need streets and place names. Add{" "}
+          <DocsCode>blank</DocsCode> when the data is the map, like a choropleth
+          or a dot map.
         </p>
-        <DocsNote>
-          <strong>Note:</strong> <DocsCode>blank</DocsCode> is a blank canvas.
-          Used alone, <DocsCode>{"<Map blank />"}</DocsCode> renders nothing -
-          you must add your own layers on top (e.g.{" "}
-          <DocsCode>MapGeoJSON</DocsCode>, <DocsCode>MapArc</DocsCode>, or
-          markers). See <TextLink href="/docs/geojson">GeoJSON</TextLink> for
-          more on rendering shapes on a blank map.
-        </DocsNote>
         <p>
-          Here, a <DocsCode>MapGeoJSON</DocsCode> layer renders world country
-          borders on top of the transparent canvas.
+          <DocsCode>blank</DocsCode> is an empty, transparent canvas, so it
+          shows nothing until you add layers. Here,{" "}
+          <TextLink href="/docs/geojson">MapGeoJSON</TextLink> draws the
+          countries. For dots instead, see{" "}
+          <TextLink href="/docs/dot-map">Dot Map</TextLink>.
         </p>
         <ComponentPreview code={blankMapSource}>
           <BlankMapExample />

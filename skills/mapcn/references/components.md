@@ -66,7 +66,7 @@ Examples:
 
 Docs: https://mapcn.dev/docs/arcs
 
-- `MapArc`: Curved lines between origin/destination pairs (flights, trade lanes), with hover and click events.
+- `MapArc`: Curved lines between origin/destination pairs (flights, trade lanes), with `paint` (line paint), `hoverPaint` and hover and click events.
 
 Examples:
 - https://raw.githubusercontent.com/AnmolSaini16/mapcn/41528392067a0f030eb2b6d577e8f570c98c6ce9/src/app/(main)/docs/_components/examples/arc-example.tsx

@@ -1,4 +1,5 @@
 import { DocsLayout, DocsSection, DocsCode } from "../_components/docs";
+import { TextLink } from "@/components/text-link";
 import { ComponentPreview } from "../_components/component-preview";
 import { GeoJSONExample } from "../_components/examples/geojson-example";
 import { MapOverlayExample } from "../_components/examples/map-overlay-example";
@@ -33,6 +34,14 @@ export default function GeoJSONPage() {
           with a theme-aware monochrome fill and hairline outline out of the
           box, no styling required. Here it loads world map onto a{" "}
           <DocsCode>blank</DocsCode> map.
+        </p>
+        <p>
+          Change the look with <DocsCode>fillPaint</DocsCode> and{" "}
+          <DocsCode>linePaint</DocsCode>. To color areas by value, use a{" "}
+          <TextLink href="https://maplibre.org/maplibre-style-spec/expressions/">
+            MapLibre expression
+          </TextLink>
+          .
         </p>
         <ComponentPreview code={geojsonSource}>
           <GeoJSONExample />
