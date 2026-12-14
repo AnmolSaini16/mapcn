@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 interface BreakdownRow {
   id: string;
   label: string;
-  icon?: string;
+  image?: string;
   visitors: number;
 }
 
@@ -27,7 +27,7 @@ export function BreakdownList({
 
   return (
     <ul className="scroll-fade no-scrollbar h-80 space-y-1.5 overflow-y-auto md:h-full">
-      {rows.map(({ id, label, icon, visitors }) => {
+      {rows.map(({ id, label, image, visitors }) => {
         const content = (
           <>
             <span
@@ -35,10 +35,14 @@ export function BreakdownList({
               style={{ width: `${(visitors / highest) * 100}%` }}
               aria-hidden
             />
-            {icon && (
-              <span className="relative text-base leading-none" aria-hidden>
-                {icon}
-              </span>
+            {image && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={image}
+                alt=""
+                draggable={false}
+                className="ring-foreground/10 relative h-3 w-4 rounded-[2px] ring-1"
+              />
             )}
             <span className="relative flex-1 truncate">{label}</span>
             <span className="relative font-medium tabular-nums">

@@ -14,6 +14,7 @@ interface VisitorGlobeProps {
 }
 
 const GLOBE_PROJECTION = { type: "globe" };
+const START_CENTER: [number, number] = [14, 18];
 const GLOBE_SCALE = 1.08;
 const WORLD_SIZE_PX = 512;
 const SPIN_DEGREES_PER_SECOND = 5;
@@ -31,7 +32,7 @@ export function VisitorGlobe({
     <Map
       blank
       projection={GLOBE_PROJECTION}
-      center={[14, 18]}
+      center={START_CENTER}
       zoom={1.5}
       scrollZoom={false}
       doubleClickZoom={false}
@@ -106,7 +107,12 @@ function GlobeCamera({ focus }: { focus?: Country }) {
   }, [map]);
 
   useEffect(() => {
-    if (!map || lng === undefined || lat === undefined) return;
+    if (!map) return;
+    if (lng === undefined || lat === undefined) {
+      const center: [number, number] = [map.getCenter().lng, START_CENTER[1]];
+      map.easeTo({ center, duration: 1000 });
+      return;
+    }
     const center: [number, number] = [lng, lat];
     const recenter = () => map.jumpTo({ center });
     map.easeTo({ center, duration: 1000 });

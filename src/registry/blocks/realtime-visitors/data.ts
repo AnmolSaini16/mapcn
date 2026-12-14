@@ -140,11 +140,8 @@ function sumChanges(items: VisitorChange[]) {
   return items.reduce((total, { change }) => total + change, 0);
 }
 
-/** Turns a country code into its flag emoji. */
-export function getFlag(code: string) {
-  return String.fromCodePoint(
-    ...Array.from(code, (letter) => 0x1f1a5 + letter.charCodeAt(0)),
-  );
+export function getFlagUrl(code: string) {
+  return `https://cdn.jsdelivr.net/npm/flag-icons@7.5.0/flags/4x3/${code.toLowerCase()}.svg`;
 }
 
 /** Sample avatars from a public API — swap in your own images. */

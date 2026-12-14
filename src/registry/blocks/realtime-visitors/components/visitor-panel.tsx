@@ -2,7 +2,7 @@
 
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { type Country, getFlag, type Source } from "../data";
+import { type Country, getFlagUrl, type Source } from "../data";
 import { BreakdownList } from "./breakdown-list";
 
 interface VisitorPanelProps {
@@ -45,7 +45,7 @@ export function VisitorPanel({
             rows={countries.map(({ code, name, visitors }) => ({
               id: code,
               label: name,
-              icon: getFlag(code),
+              image: getFlagUrl(code),
               visitors,
             }))}
             selectedId={selectedCode}

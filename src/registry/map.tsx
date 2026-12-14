@@ -144,10 +144,7 @@ function useResolvedTheme(themeProp?: "light" | "dark"): Theme {
     // Watch for document theme changes (e.g., next-themes toggling the class
     // or the data-theme attribute).
     const observer = new MutationObserver(() => {
-      const docTheme = getDocumentTheme();
-      if (docTheme) {
-        setDetectedTheme(docTheme);
-      }
+      setDetectedTheme(getDocumentTheme() ?? getSystemTheme());
     });
     observer.observe(document.documentElement, {
       attributes: true,
