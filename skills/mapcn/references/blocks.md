@@ -37,7 +37,6 @@ npx shadcn@latest add @mapcn/choropleth
 
 - Adds the page at `app/choropleth/page.tsx`
 - Files: `app/choropleth/page.tsx`, `app/choropleth/data.ts`, `@lib/use-world-data.ts`
-- Reads the theme with `useTheme` from `next-themes`. Without next-themes, use the project's own theme hook, or remove it and let the map follow the theme itself.
 - Pulls in: `@mapcn/map`
 - Preview: https://mapcn.dev/blocks/choropleth
 
@@ -54,6 +53,19 @@ npx shadcn@latest add @mapcn/analytics-card
 - Pulls in: `@mapcn/map`, `card`, `badge`
 - Preview: https://mapcn.dev/blocks/analytics-card
 
+## Realtime Visitors
+
+Active visitors on a rotating dot globe, with avatar markers and a ranking by country or source.
+
+```bash
+npx shadcn@latest add @mapcn/realtime-visitors
+```
+
+- Adds the page at `app/realtime-visitors/page.tsx`
+- Files: `app/realtime-visitors/page.tsx`, `app/realtime-visitors/data.ts`, `app/realtime-visitors/components/visitor-globe.tsx`, `app/realtime-visitors/components/country-marker.tsx`, `app/realtime-visitors/components/visitor-panel.tsx`, `app/realtime-visitors/components/breakdown-list.tsx`, `@lib/use-world-data.ts`
+- Pulls in: `@mapcn/map`, `separator`, `tabs`
+- Preview: https://mapcn.dev/blocks/realtime-visitors
+
 ## Delivery Tracker
 
 Live order tracking with route progress, courier position, and order details.
@@ -64,7 +76,6 @@ npx shadcn@latest add @mapcn/delivery-tracker
 
 - Adds the page at `app/delivery/page.tsx`
 - Files: `app/delivery/page.tsx`, `app/delivery/data.ts`
-- Reads the theme with `useTheme` from `next-themes`. Without next-themes, use the project's own theme hook, or remove it and let the map follow the theme itself.
 - Pulls in: `@mapcn/map`, `card`, `badge`, `button`
 - Preview: https://mapcn.dev/blocks/delivery-tracker
 

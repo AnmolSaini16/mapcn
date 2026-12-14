@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useTheme } from "next-themes";
+import { useEffect, useState, type ReactNode } from "react";
 import { Clock3, House, Store, Utensils, Truck, UserRound } from "lucide-react";
 
 import {
@@ -11,6 +10,7 @@ import {
   MarkerContent,
   RouteMarker,
   RouteProgress,
+  useMap,
 } from "@/registry/map";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -44,11 +44,6 @@ function formatDuration(seconds?: number) {
 export default function Page() {
   const [routeData, setRouteData] = useState<OsrmRouteData | null>(null);
   const [loading, setLoading] = useState(true);
-  const { resolvedTheme } = useTheme();
-  const remainingRouteColor =
-    resolvedTheme === "dark"
-      ? routeStyle.remaining.color.dark
-      : routeStyle.remaining.color.light;
   const remainingDuration = routeData
     ? routeData.duration * (1 - progressFraction)
     : undefined;
@@ -172,15 +167,7 @@ export default function Page() {
             minZoom={mapView.minZoom}
             maxZoom={mapView.maxZoom}
           >
-            <MapRoute
-              id="delivery-route"
-              coordinates={routeData?.coordinates ?? []}
-              progress={progressFraction}
-              color={remainingRouteColor}
-              width={routeStyle.remaining.width}
-              opacity={routeStyle.remaining.opacity}
-              interactive={false}
-            >
+            <DeliveryRoute coordinates={routeData?.coordinates ?? []}>
               <RouteProgress
                 color={routeStyle.progress.color}
                 width={routeStyle.progress.width}
@@ -201,7 +188,7 @@ export default function Page() {
                   </div>
                 </MarkerContent>
               </RouteMarker>
-            </MapRoute>
+            </DeliveryRoute>
 
             <MapMarker longitude={pickup.lng} latitude={pickup.lat}>
               <MarkerContent>
@@ -222,5 +209,29 @@ export default function Page() {
         </div>
       </div>
     </div>
+  );
+}
+
+function DeliveryRoute({
+  coordinates,
+  children,
+}: {
+  coordinates: [number, number][];
+  children: ReactNode;
+}) {
+  const { resolvedTheme } = useMap();
+
+  return (
+    <MapRoute
+      id="delivery-route"
+      coordinates={coordinates}
+      progress={progressFraction}
+      color={routeStyle.remaining.color[resolvedTheme]}
+      width={routeStyle.remaining.width}
+      opacity={routeStyle.remaining.opacity}
+      interactive={false}
+    >
+      {children}
+    </MapRoute>
   );
 }

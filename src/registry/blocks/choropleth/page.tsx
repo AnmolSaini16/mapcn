@@ -1,9 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useTheme } from "next-themes";
 
-import { Map, MapControls, MapGeoJSON, MapPopup } from "@/registry/map";
+import { Map, MapControls, MapGeoJSON, MapPopup, useMap } from "@/registry/map";
 import { useWorldData } from "@/lib/use-world-data";
 import { mapConfig, visitorsByCountry, type Theme } from "./data";
 
@@ -63,9 +62,6 @@ type CountryFeatureCollection = GeoJSON.FeatureCollection<
 >;
 
 export default function Page() {
-  const { resolvedTheme } = useTheme();
-  const theme: Theme = resolvedTheme === "dark" ? "dark" : "light";
-  const [hover, setHover] = useState<HoverInfo | null>(null);
   const world = useWorldData();
 
   const countries = useMemo<CountryFeatureCollection | null>(() => {
@@ -82,15 +78,6 @@ export default function Page() {
     };
   }, [world]);
 
-  // Recompute paint only when the theme changes; MapGeoJSON recolors in place.
-  const fillPaint = useMemo(
-    () => ({
-      "fill-color": buildFillColor(theme) as never,
-      "fill-opacity": 0.92,
-    }),
-    [theme],
-  );
-
   return (
     <div className="bg-card relative h-screen overflow-hidden">
       <Map
@@ -104,52 +91,8 @@ export default function Page() {
         pitchWithRotate={false}
         loading={!countries}
       >
-        {countries && (
-          <MapGeoJSON<CountryProperties>
-            data={countries}
-            promoteId="NAME_LONG"
-            fillPaint={fillPaint}
-            interactive
-            onHover={(e) => {
-              const visitors = e?.feature.properties.visitors ?? 0;
-              // Only countries with data are interactive.
-              if (!e || visitors <= 0) {
-                setHover(null);
-                return;
-              }
-              setHover({
-                name: e.feature.properties.NAME_LONG,
-                visitors,
-                lng: e.longitude,
-                lat: e.latitude,
-              });
-            }}
-          />
-        )}
+        {countries && <CountryLayer countries={countries} />}
         <MapControls className="bottom-2" />
-        {hover && (
-          <MapPopup
-            longitude={hover.lng}
-            latitude={hover.lat}
-            offset={12}
-            closeOnClick={false}
-            className="pointer-events-none p-2"
-          >
-            <p className="text-xs font-medium">{hover.name}</p>
-            <div className="flex items-center justify-between gap-4 pt-1">
-              <span className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
-                <span
-                  className="size-2 rounded-full"
-                  style={{ backgroundColor: mapConfig.colors[theme].hover }}
-                />
-                Visitors
-              </span>
-              <span className="text-foreground text-xs font-semibold tabular-nums">
-                {hover.visitors.toLocaleString()}
-              </span>
-            </div>
-          </MapPopup>
-        )}
       </Map>
 
       <div
@@ -166,5 +109,69 @@ export default function Page() {
         </div>
       </div>
     </div>
+  );
+}
+
+function CountryLayer({ countries }: { countries: CountryFeatureCollection }) {
+  const { resolvedTheme } = useMap();
+  const [hover, setHover] = useState<HoverInfo | null>(null);
+
+  // Recompute paint only when the theme changes; MapGeoJSON recolors in place.
+  const fillPaint = useMemo(
+    () => ({
+      "fill-color": buildFillColor(resolvedTheme) as never,
+      "fill-opacity": 0.92,
+    }),
+    [resolvedTheme],
+  );
+
+  return (
+    <>
+      <MapGeoJSON<CountryProperties>
+        data={countries}
+        promoteId="NAME_LONG"
+        fillPaint={fillPaint}
+        interactive
+        onHover={(e) => {
+          const visitors = e?.feature.properties.visitors ?? 0;
+          // Only countries with data are interactive.
+          if (!e || visitors <= 0) {
+            setHover(null);
+            return;
+          }
+          setHover({
+            name: e.feature.properties.NAME_LONG,
+            visitors,
+            lng: e.longitude,
+            lat: e.latitude,
+          });
+        }}
+      />
+      {hover && (
+        <MapPopup
+          longitude={hover.lng}
+          latitude={hover.lat}
+          offset={12}
+          closeOnClick={false}
+          className="pointer-events-none p-2"
+        >
+          <p className="text-xs font-medium">{hover.name}</p>
+          <div className="flex items-center justify-between gap-4 pt-1">
+            <span className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
+              <span
+                className="size-2 rounded-full"
+                style={{
+                  backgroundColor: mapConfig.colors[resolvedTheme].hover,
+                }}
+              />
+              Visitors
+            </span>
+            <span className="text-foreground text-xs font-semibold tabular-nums">
+              {hover.visitors.toLocaleString()}
+            </span>
+          </div>
+        </MapPopup>
+      )}
+    </>
   );
 }

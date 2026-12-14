@@ -9,7 +9,7 @@ Examples link to the source of the demos in the docs. Fetch one only when you ne
 Docs: https://mapcn.dev/docs/basic-map
 
 - `Map`: The map itself. Fills its parent, takes `center` ([lng, lat]), `zoom`, `theme`, `styles`, `blank`, `projection`, controlled `viewport`, `loading`, plus any MapLibre map option.
-- `useMap`: Hook for children of `<Map>`: returns `{ map, isLoaded }` for raw MapLibre access.
+- `useMap`: Hook for children of `<Map>`: returns `{ map, isLoaded, resolvedTheme }` for raw MapLibre access and theme-aware paint colors.
 
 Examples:
 - https://raw.githubusercontent.com/AnmolSaini16/mapcn/4dd5881e79321686ae4913481aeb4a24db37950b/src/app/(main)/docs/_components/examples/basic-map-example.tsx

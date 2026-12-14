@@ -1,10 +1,9 @@
 "use client";
 
 import { useMemo } from "react";
-import { useTheme } from "next-themes";
 
-import { Map, MapDots } from "@/registry/map";
-import { useWorldData } from "@/lib/use-world-data";
+import { Map, MapDots, useMap } from "@/registry/map";
+import { useWorldData, type WorldData } from "@/lib/use-world-data";
 
 const colors = {
   light: { highlight: "#171717", base: "#b5b5b5" },
@@ -12,9 +11,6 @@ const colors = {
 };
 
 export function DotMapHighlightExample() {
-  const { resolvedTheme } = useTheme();
-  const { highlight, base } =
-    colors[resolvedTheme === "dark" ? "dark" : "light"];
   const world = useWorldData();
   const land = useMemo(
     () =>
@@ -37,21 +33,28 @@ export function DotMapHighlightExample() {
         ]}
         interactive={false}
       >
-        {land && (
-          <MapDots
-            data={land}
-            paint={{
-              "fill-color": [
-                "match",
-                ["get", "ISO_A2_EH"],
-                ["US", "BR", "IN", "AU", "GB", "FR"],
-                highlight,
-                base,
-              ],
-            }}
-          />
-        )}
+        {land && <HighlightedDots data={land} />}
       </Map>
     </div>
+  );
+}
+
+function HighlightedDots({ data }: { data: WorldData }) {
+  const { resolvedTheme } = useMap();
+  const { highlight, base } = colors[resolvedTheme];
+
+  return (
+    <MapDots
+      data={data}
+      paint={{
+        "fill-color": [
+          "match",
+          ["get", "ISO_A2_EH"],
+          ["US", "BR", "IN", "AU", "GB", "FR"],
+          highlight,
+          base,
+        ],
+      }}
+    />
   );
 }

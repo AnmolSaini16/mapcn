@@ -26,7 +26,7 @@ const groups: {
     exports: {
       Map: "The map itself. Fills its parent, takes `center` ([lng, lat]), `zoom`, `theme`, `styles`, `blank`, `projection`, controlled `viewport`, `loading`, plus any MapLibre map option.",
       useMap:
-        "Hook for children of `<Map>`: returns `{ map, isLoaded }` for raw MapLibre access.",
+        "Hook for children of `<Map>`: returns `{ map, isLoaded, resolvedTheme }` for raw MapLibre access and theme-aware paint colors.",
     },
   },
   {
@@ -214,12 +214,6 @@ function formatExamples(docs: string) {
   return ["", "Examples:", ...files.map((file) => `- ${EXAMPLES_RAW}/${file}`)];
 }
 
-function usesNextThemes(block: RegistryItem) {
-  return (block.files ?? []).some((file) =>
-    fs.readFileSync(path.join(ROOT, file.path), "utf8").includes("next-themes"),
-  );
-}
-
 function createBlocksMarkdown() {
   const blocks = (registry.items as RegistryItem[]).filter(
     (item) => item.type === "registry:block",
@@ -238,9 +232,6 @@ function createBlocksMarkdown() {
       "",
       page?.target ? `- Adds the page at \`${page.target}\`` : null,
       `- Files: ${(block.files ?? []).map((file) => `\`${file.target ?? file.path}\``).join(", ")}`,
-      usesNextThemes(block)
-        ? "- Reads the theme with `useTheme` from `next-themes`. Without next-themes, use the project's own theme hook, or remove it and let the map follow the theme itself."
-        : null,
       block.registryDependencies?.length
         ? `- Pulls in: ${block.registryDependencies.map((dep) => `\`${dep}\``).join(", ")}`
         : null,

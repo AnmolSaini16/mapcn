@@ -138,9 +138,7 @@
       "type": "registry:block",
       "title": "Choropleth",
       "description": "World choropleth map shading countries by a metric, with a hover tooltip and legend.",
-      "dependencies": [
-        "next-themes"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@mapcn/map"
       ],
@@ -203,13 +201,74 @@
       }
     },
     {
+      "name": "realtime-visitors",
+      "type": "registry:block",
+      "title": "Realtime Visitors",
+      "description": "Active visitors on a rotating dot globe, with avatar markers and a ranking by country or source.",
+      "dependencies": [
+        "shadcn@^4.24.1"
+      ],
+      "registryDependencies": [
+        "@mapcn/map",
+        "separator",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/realtime-visitors/page.tsx",
+          "type": "registry:page",
+          "target": "app/realtime-visitors/page.tsx"
+        },
+        {
+          "path": "src/registry/blocks/realtime-visitors/data.ts",
+          "type": "registry:component",
+          "target": "app/realtime-visitors/data.ts"
+        },
+        {
+          "path": "src/registry/blocks/realtime-visitors/components/visitor-globe.tsx",
+          "type": "registry:component",
+          "target": "app/realtime-visitors/components/visitor-globe.tsx"
+        },
+        {
+          "path": "src/registry/blocks/realtime-visitors/components/country-marker.tsx",
+          "type": "registry:component",
+          "target": "app/realtime-visitors/components/country-marker.tsx"
+        },
+        {
+          "path": "src/registry/blocks/realtime-visitors/components/visitor-panel.tsx",
+          "type": "registry:component",
+          "target": "app/realtime-visitors/components/visitor-panel.tsx"
+        },
+        {
+          "path": "src/registry/blocks/realtime-visitors/components/breakdown-list.tsx",
+          "type": "registry:component",
+          "target": "app/realtime-visitors/components/breakdown-list.tsx"
+        },
+        {
+          "path": "src/lib/use-world-data.ts",
+          "type": "registry:lib",
+          "target": "@lib/use-world-data.ts"
+        }
+      ],
+      "css": {
+        "@import \"shadcn/tailwind.css\"": {}
+      },
+      "categories": [
+        "analytics",
+        "realtime",
+        "globe"
+      ],
+      "meta": {
+        "iframeHeight": "720px"
+      }
+    },
+    {
       "name": "delivery-tracker",
       "type": "registry:block",
       "title": "Delivery Tracker",
       "description": "Live order tracking with route progress, courier position, and order details.",
       "dependencies": [
-        "lucide-react",
-        "next-themes"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@mapcn/map",

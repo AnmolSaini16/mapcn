@@ -256,7 +256,7 @@ type MapProps = {
 
 function DefaultLoader() {
   return (
-    <div className="bg-background/50 absolute inset-0 z-10 flex items-center justify-center">
+    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
       <div className="flex gap-1">
         <span className="bg-muted-foreground/60 size-1.5 animate-pulse rounded-full" />
         <span className="bg-muted-foreground/60 size-1.5 animate-pulse rounded-full [animation-delay:150ms]" />

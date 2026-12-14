@@ -42,8 +42,8 @@ Never write or paste `map.tsx` by hand. If the CLI fails, read https://mapcn.dev
 - **Props are documented in the installed `map.tsx`.** Every prop has a JSDoc comment. Read the types there and don't guess. Don't edit the file unless the user asks.
 - **Routes don't fetch.** `MapRoute` only draws the coordinates it's given; `RouteProgress` and `RouteMarker` go inside it and work from that same line. Fetch directions (OSRM, Mapbox, Google) in the parent and pass `[lng, lat][]` down. See the OSRM example linked under Routes in `references/components.md`. `MapGeoJSON` and `MapClusterLayer` take a GeoJSON object or a URL.
 - **Use theme colors in your own UI.** Marker content, popups and overlays are plain React, so use `bg-background`, `text-muted-foreground`, `border` and so on. Data colors on lines and fills (`MapRoute color`, paint props) can be real colors.
-- **Theme follows the app.** The basemap switches light/dark from a `dark` or `light` class or a `data-theme` attribute on `<html>` (next-themes works out of the box), falling back to the system preference. Pass `theme` only to force one.
-- **Raw MapLibre when you need it:** `useMap()` inside `<Map>` returns `{ map, isLoaded }`, or pass a `ref` (`MapRef`) to `<Map>`. Wait for `isLoaded` before adding sources or layers, and remove them on cleanup.
+- **Theme follows the app.** The basemap switches light/dark from a `dark` or `light` class or a `data-theme` attribute on `<html>` (next-themes works out of the box), falling back to the system preference. Pass `theme` only to force one. For line, fill or dot colors that change with the theme, read `resolvedTheme` (`"light"` or `"dark"`) from `useMap()` in a child of `<Map>`.
+- **Raw MapLibre when you need it:** `useMap()` inside `<Map>` returns `{ map, isLoaded, resolvedTheme }`, or pass a `ref` (`MapRef`) to `<Map>`. Wait for `isLoaded` before adding sources or layers, and remove them on cleanup.
 
 <!-- generated:basemap -->
 ## Basemap Selection

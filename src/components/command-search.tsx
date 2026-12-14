@@ -192,7 +192,7 @@ export function CommandSearch({ className }: { className?: string }) {
             </CommandItem>
           </CommandGroup>
         </CommandList>
-        <div className="text-muted-foreground bg-muted/30 mt-1 flex items-center justify-between border-t px-5 py-2.5 text-xs">
+        <div className="text-muted-foreground border-border/75 flex items-center justify-between border-t px-5 py-2.5 text-xs">
           <div className="flex items-center gap-2.5">
             <span className="flex items-center gap-1.5">
               <Kbd>

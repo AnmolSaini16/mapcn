@@ -20,7 +20,7 @@ export default function Page() {
   return (
     <>
       <div className="flex-1">
-        <PageHeader animated className="pt-7 pb-12 md:pt-12 md:pb-14 lg:pt-16">
+        <PageHeader animated className="pt-8 pb-12 md:pt-14 md:pb-14 lg:pt-20">
           <Badge
             asChild
             variant="secondary"
@@ -54,7 +54,7 @@ export default function Page() {
             } as CSSProperties
           }
         >
-          <div className="relative h-[34rem] overflow-hidden mask-b-from-65% max-md:mask-r-from-85% max-md:mask-l-from-85% md:h-[44rem] lg:h-[clamp(52rem,calc(100svh-28.5rem),90rem)]">
+          <div className="relative h-[34rem] overflow-hidden mask-b-from-65% max-md:mask-r-from-85% max-md:mask-l-from-85% md:h-[44rem] lg:h-[clamp(52rem,calc(100svh-29.5rem),90rem)]">
             <MapWall className="pt-6" />
           </div>
         </section>

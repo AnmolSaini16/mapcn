@@ -8,6 +8,7 @@ export const blockComponents: Record<
   "analytics-map": React.lazy(() => import("./analytics-map/page")),
   choropleth: React.lazy(() => import("./choropleth/page")),
   "analytics-card": React.lazy(() => import("./analytics-card/page")),
+  "realtime-visitors": React.lazy(() => import("./realtime-visitors/page")),
   "delivery-tracker": React.lazy(() => import("./delivery-tracker/page")),
   "uptime-monitor": React.lazy(() => import("./uptime-monitor/page")),
   heatmap: React.lazy(() => import("./heatmap/page")),

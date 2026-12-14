@@ -38,7 +38,7 @@ const anatomyCode = `<Map>
   <MapClusterLayer data={...} />
 </Map>`;
 
-const useMapCode = `const { map, isLoaded } = useMap();`;
+const useMapCode = `const { map, isLoaded, resolvedTheme } = useMap();`;
 
 export default function ApiReferencePage() {
   return (
@@ -146,8 +146,9 @@ export default function ApiReferencePage() {
       {/* useMap */}
       <DocsSection title="useMap">
         <p>
-          A hook that provides access to the MapLibre map instance and loading
-          state. Must be used within a <DocsCode>Map</DocsCode> component.
+          A hook that provides access to the MapLibre map instance, loading
+          state and theme. Must be used within a <DocsCode>Map</DocsCode>{" "}
+          component.
         </p>
         <CodeBlock code={useMapCode} language="tsx" showCopyButton={false} />
         <p>
@@ -155,8 +156,14 @@ export default function ApiReferencePage() {
           <TextLink href="https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/">
             MapLibre.Map
           </TextLink>
-          ) and <DocsCode>isLoaded</DocsCode> (boolean) tells you if the map is
-          loaded and ready to use.
+          ), <DocsCode>isLoaded</DocsCode> (boolean), which tells you if the map
+          is loaded and ready to use, and <DocsCode>resolvedTheme</DocsCode> (
+          <DocsCode>&quot;light&quot;</DocsCode> or{" "}
+          <DocsCode>&quot;dark&quot;</DocsCode>), the theme the map is using.
+        </p>
+        <p>
+          Paint colors can&apos;t read CSS variables, so use{" "}
+          <DocsCode>resolvedTheme</DocsCode> to pick a color for each theme.
         </p>
       </DocsSection>
 
