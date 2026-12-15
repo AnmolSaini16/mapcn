@@ -7,37 +7,52 @@ function useActiveItem(itemIds: string[]) {
   const [activeId, setActiveId] = React.useState<string | null>(
     () => itemIds[0] ?? null,
   );
+  const lockRef = React.useRef<{ y: number | null } | null>(null);
 
   React.useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
+    const update = () => {
+      const lock = lockRef.current;
+      if (lock) {
+        if (lock.y === null) {
+          lock.y = window.scrollY;
+          return;
         }
-      },
-      { rootMargin: "0% 0% -80% 0%" },
-    );
-
-    for (const id of itemIds ?? []) {
-      const element = document.getElementById(id);
-      if (element) {
-        observer.observe(element);
+        if (Math.abs(window.scrollY - lock.y) < 1) {
+          return;
+        }
+        lockRef.current = null;
       }
-    }
 
-    return () => {
-      for (const id of itemIds ?? []) {
-        const element = document.getElementById(id);
-        if (element) {
-          observer.unobserve(element);
+      const { scrollHeight } = document.documentElement;
+      const isAtBottom =
+        scrollHeight > window.innerHeight &&
+        window.innerHeight + window.scrollY >= scrollHeight - 4;
+      if (isAtBottom) {
+        setActiveId(itemIds[itemIds.length - 1] ?? null);
+        return;
+      }
+
+      let current = itemIds[0] ?? null;
+      for (const id of itemIds) {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= 128) {
+          current = id;
         }
       }
+      setActiveId(current);
     };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, [itemIds]);
 
-  return activeId;
+  const selectItem = React.useCallback((id: string) => {
+    lockRef.current = { y: null };
+    setActiveId(id);
+  }, []);
+
+  return [activeId, selectItem] as const;
 }
 
 interface TocItem {
@@ -52,7 +67,7 @@ interface DocsTocProps {
 
 export function DocsToc({ items, className }: DocsTocProps) {
   const itemIds = React.useMemo(() => items.map((item) => item.slug), [items]);
-  const activeHeading = useActiveItem(itemIds);
+  const [activeHeading, selectItem] = useActiveItem(itemIds);
 
   if (!items?.length) {
     return null;
@@ -60,21 +75,29 @@ export function DocsToc({ items, className }: DocsTocProps) {
 
   return (
     <nav aria-label="On this page" className={cn("flex flex-col", className)}>
-      <p className="text-muted-foreground mb-4 text-xs font-medium">
-        On This Page
-      </p>
+      <p className="text-foreground mb-4 text-sm font-medium">On this page</p>
 
-      <div className="flex flex-col gap-1.5">
+      <div className="before:bg-border relative flex flex-col before:absolute before:inset-y-1.5 before:left-0 before:w-px">
         {items.map((item) => {
           const isActive = item.slug === activeHeading;
           return (
             <a
               key={item.slug}
               href={`#${item.slug}`}
+              onClick={(event) => {
+                if (
+                  !event.metaKey &&
+                  !event.ctrlKey &&
+                  !event.shiftKey &&
+                  !event.altKey
+                ) {
+                  selectItem(item.slug);
+                }
+              }}
               className={cn(
-                "py-0.5 text-[0.8rem] no-underline transition-colors",
+                "relative py-1.5 pl-3 text-sm no-underline transition-colors before:absolute before:inset-y-1.5 before:left-0 before:w-px",
                 isActive
-                  ? "text-foreground font-medium"
+                  ? "text-foreground before:bg-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >

@@ -43,12 +43,12 @@ export function ComponentPreviewClient({
           className={cn(
             expanded
               ? "max-h-[420px] overflow-auto"
-              : "max-h-26 overflow-hidden",
+              : "max-h-24 overflow-hidden",
           )}
           html={highlightedCode}
         />
         {!expanded && (
-          <div className="from-surface to-surface/0 pointer-events-none absolute inset-x-0 bottom-0 flex w-full items-center justify-center bg-linear-to-t pt-12 pb-4">
+          <div className="from-surface to-surface/0 pointer-events-none absolute inset-x-0 bottom-0 flex w-full items-center justify-center bg-linear-to-t pt-10 pb-4">
             <Button
               variant="outline"
               size="sm"
@@ -57,7 +57,7 @@ export function ComponentPreviewClient({
               aria-controls={codeId}
               className="dark:bg-background dark:hover:bg-muted pointer-events-auto"
             >
-              View Code
+              Show code
             </Button>
           </div>
         )}

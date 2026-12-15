@@ -37,24 +37,24 @@ export function DocsSidebar() {
 
   return (
     <Sidebar
-      className="sticky top-16 z-30 -ml-4 hidden h-[calc(100svh-9.5rem)] w-48 shrink-0 overscroll-none bg-transparent lg:flex"
+      className="sticky top-16 z-30 -ml-4 hidden h-[calc(100svh-9.5rem)] shrink-0 overscroll-none bg-transparent lg:flex"
       collapsible="none"
     >
       <SidebarContent
         ref={contentRef}
-        className="scroll-fade no-scrollbar pt-8"
+        className="scroll-fade no-scrollbar pt-9"
       >
         {docsNavigation.map((group) => (
           <SidebarGroup key={group.title}>
             <SidebarGroupLabel>{group.title}</SidebarGroupLabel>
             <SidebarGroupContent>
-              <SidebarMenu>
+              <SidebarMenu className="gap-0.5">
                 {group.items.map((item) => (
                   <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton
                       asChild
                       isActive={pathname === item.href}
-                      className="text-foreground hover:bg-sidebar-accent/50 data-[active=true]:font-medium"
+                      className="text-foreground hover:bg-sidebar-accent/50 active:bg-sidebar-accent/50 h-9 data-[active=true]:font-medium"
                     >
                       <Link
                         href={item.href}

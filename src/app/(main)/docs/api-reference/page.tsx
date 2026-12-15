@@ -38,12 +38,7 @@ export default function ApiReferencePage() {
 
       <DocsSection title="Component Anatomy">
         <p>Build your map from these parts.</p>
-        <CodeBlock
-          code={mapAnatomy}
-          language="text"
-          showCopyButton={false}
-          showLineNumbers={false}
-        />
+        <CodeBlock code={mapAnatomy} language="text" showLineNumbers={false} />
       </DocsSection>
 
       {/* Map */}
