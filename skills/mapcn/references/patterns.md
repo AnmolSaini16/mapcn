@@ -90,28 +90,32 @@ When the theme changes, the basemap style reloads and `isLoaded` drops to `false
 
 ## Blank maps
 
-Use `<Map blank>` when the data is the map, like a choropleth, a dot map or world arcs. It suits analytics and high-level views of the world. With no streets or place names competing for attention, the data stands out.
+Use `<Map blank>` when the data is the map: choropleths, dot maps, world arcs, analytics and high-level views of the world. It has no streets or place names, so only what you add shows up.
 
-A blank map shows nothing until you add layers. Build it in three layers, each drawn over the last:
-
-- **Land:** `MapGeoJSON` for filled shapes, or `MapDots` for a dotted look. Keep it muted.
-- **Data:** color the areas by value, or add `MapArc` and `MapClusterLayer` on top.
-- **Labels:** a blank map has no place names, so use `MapMarker` to name the few places that matter.
-
-```tsx
-<Map blank center={[10, 25]}>
-  <MapGeoJSON data={countries} />
-  <MapArc data={arcs} />
-</Map>
-```
-
-Layers stack in the order they mount. If you fetch the land, render the layers on top only once it has loaded, or the land will cover them.
-
-To color countries by value, look up each country's code in `fill-color`. `coalesce` gives countries without a value a `0`:
+**1. Add your shapes.** Pass a GeoJSON URL or object to `MapGeoJSON`, or use `MapDots` for a dotted look:
 
 ```tsx
 const WORLD_GEOJSON =
   "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_admin_0_countries.geojson";
+
+<Map blank>
+  <MapGeoJSON data={WORLD_GEOJSON} />
+</Map>
+```
+
+**2. Style them with props.** `fillPaint` and `linePaint` take MapLibre paint with plain colors (`paint` on `MapDots` and `MapArc`). Keep the land muted so the data stands out:
+
+```tsx
+<MapGeoJSON
+  data={WORLD_GEOJSON}
+  fillPaint={{ "fill-color": "#e5e5e5" }}
+  linePaint={false}
+/>
+```
+
+**3. Color by data with expressions.** Any paint value can be a MapLibre expression. Here each country looks up its value by code, and `coalesce` gives countries without one a `0`:
+
+```tsx
 const usersByCountry = { USA: 12400, BRA: 6800, DEU: 3100 };
 
 <MapGeoJSON
@@ -126,6 +130,8 @@ const usersByCountry = { USA: 12400, BRA: 6800, DEU: 3100 };
   }}
 />
 ```
+
+**4. Add the rest on top.** `MapArc` and `MapClusterLayer` for more data, and `MapMarker` to name the few places that matter. Layers stack in the order they mount, so if you fetch the land yourself, render the rest only once it has loaded.
 
 For full versions, see the `choropleth` block (legend and hover tooltip) and the `realtime-visitors` block (dot globe with markers).
 

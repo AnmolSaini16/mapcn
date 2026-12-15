@@ -81,11 +81,9 @@ export default function StylingPage() {
 
       <DocsSection title="Routes, Arcs, Shapes and Dots">
         <p>
-          MapLibre draws these with WebGL, so CSS never reaches them. A class
-          does nothing, and MapLibre can&apos;t read{" "}
-          <DocsCode>var(--primary)</DocsCode>. It only understands plain colors
-          like <DocsCode>#171717</DocsCode> or <DocsCode>rgb()</DocsCode>. Pass
-          them through each component&apos;s color props:
+          These are drawn with WebGL, so classes and{" "}
+          <DocsCode>var(--primary)</DocsCode> don&apos;t reach them. Pass plain
+          colors like <DocsCode>#171717</DocsCode> through their props:
         </p>
         <ul>
           <li>
@@ -112,9 +110,15 @@ export default function StylingPage() {
           </li>
         </ul>
         <p>
-          To pick one color per theme, read <DocsCode>resolvedTheme</DocsCode>{" "}
-          from <DocsCode>useMap</DocsCode> in a component inside{" "}
-          <DocsCode>Map</DocsCode>:
+          Paint props also take{" "}
+          <TextLink href="https://maplibre.org/maplibre-style-spec/expressions/">
+            expressions
+          </TextLink>{" "}
+          to color each feature by its data.
+        </p>
+        <p>
+          For a color per theme, read <DocsCode>resolvedTheme</DocsCode> from{" "}
+          <DocsCode>useMap</DocsCode> inside <DocsCode>Map</DocsCode>:
         </p>
         <CodeBlock code={themedLayerCode} />
         <p>
