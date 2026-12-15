@@ -2,6 +2,10 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Map, type MapRef } from "@/registry/map";
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from "@/components/ui/native-select";
 
 const styles = {
   default: undefined,
@@ -34,15 +38,23 @@ export function CustomStyleExample() {
         }
       />
       <div className="absolute top-2 right-2 z-10">
-        <select
+        <NativeSelect
+          size="sm"
+          aria-label="Map style"
           value={style}
           onChange={(e) => setStyle(e.target.value as StyleKey)}
-          className="bg-background text-foreground rounded-md border px-2 py-1 text-sm shadow"
+          className="bg-background dark:bg-background dark:hover:bg-background"
         >
-          <option value="default">Default (Carto)</option>
-          <option value="openstreetmap">OpenStreetMap</option>
-          <option value="openstreetmap3d">OpenStreetMap 3D</option>
-        </select>
+          <NativeSelectOption value="default">
+            Default (Carto)
+          </NativeSelectOption>
+          <NativeSelectOption value="openstreetmap">
+            OpenStreetMap
+          </NativeSelectOption>
+          <NativeSelectOption value="openstreetmap3d">
+            OpenStreetMap 3D
+          </NativeSelectOption>
+        </NativeSelect>
       </div>
     </div>
   );

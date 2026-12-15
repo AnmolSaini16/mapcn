@@ -16,7 +16,7 @@ export default function ClustersPage() {
       title="Clusters"
       description="Visualize large datasets with automatic point clustering."
       prev={{ title: "Dot Map", href: "/docs/dot-map" }}
-      next={{ title: "Advanced", href: "/docs/advanced-usage" }}
+      next={{ title: "Styling", href: "/docs/styling" }}
     >
       <DocsSection>
         <p>

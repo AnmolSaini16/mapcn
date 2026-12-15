@@ -136,10 +136,16 @@ export function DocsLayout({
       </div>
 
       <aside className="hidden w-42 shrink-0 xl:block">
-        <nav className="sticky top-14 -mx-3 max-h-[calc(100svh-3.5rem)] overflow-y-auto px-3 pt-12 pb-10 [scrollbar-gutter:stable]">
-          {tocItems.length > 0 && <DocsToc items={tocItems} />}
-          <DocsSponsors className={tocItems.length > 0 ? "mt-8" : undefined} />
-        </nav>
+        <div className="sticky top-14 -mx-3 flex max-h-[calc(100svh-7rem)] flex-col gap-8 pt-12">
+          {tocItems.length > 0 && (
+            <div className="scroll-fade no-scrollbar min-h-0 overflow-y-auto px-3">
+              <DocsToc items={tocItems} />
+            </div>
+          )}
+          <div className="shrink-0 px-3">
+            <DocsSponsors />
+          </div>
+        </div>
       </aside>
     </div>
   );

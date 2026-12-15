@@ -90,12 +90,13 @@ When the theme changes, the basemap style reloads and `isLoaded` drops to `false
 
 ## Blank maps
 
-`<Map blank>` removes the street basemap and leaves an empty canvas. Use it when the data is the map: choropleths, dot maps, world arcs and dashboards. Keep the default basemap when people need streets or place names.
+Use `<Map blank>` when the data is the map, like a choropleth, a dot map or world arcs. It suits analytics and high-level views of the world. With no streets or place names competing for attention, the data stands out.
 
-A blank map shows nothing until you add layers. Draw the land first, then put data on top:
+A blank map shows nothing until you add layers. Build it in three layers, each drawn over the last:
 
-- **Land:** `MapGeoJSON` for filled shapes, or `MapDots` for a dotted look.
-- **On top:** `MapArc`, `MapMarker`, `MapPopup`, `MapClusterLayer` and `MapControls`.
+- **Land:** `MapGeoJSON` for filled shapes, or `MapDots` for a dotted look. Keep it muted.
+- **Data:** color the areas by value, or add `MapArc` and `MapClusterLayer` on top.
+- **Labels:** a blank map has no place names, so use `MapMarker` to name the few places that matter.
 
 ```tsx
 <Map blank center={[10, 25]}>
@@ -106,18 +107,21 @@ A blank map shows nothing until you add layers. Draw the land first, then put da
 
 Layers stack in the order they mount. If you fetch the land, render the layers on top only once it has loaded, or the land will cover them.
 
-`MapRoute` works too, but routes follow roads, so they usually need the street basemap.
-
-To color areas by value, join your metric onto the feature properties and use a MapLibre expression for `fill-color`. Pass it to `fillPaint` on `MapGeoJSON`, or `paint` on `MapDots`. Keep the `coalesce`, or areas without a value turn black:
+To color countries by value, look up each country's code in `fill-color`. `coalesce` gives countries without a value a `0`:
 
 ```tsx
+const WORLD_GEOJSON =
+  "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_admin_0_countries.geojson";
+const usersByCountry = { USA: 12400, BRA: 6800, DEU: 3100 };
+
 <MapGeoJSON
-  data={countries}
+  data={WORLD_GEOJSON}
   fillPaint={{
     "fill-color": [
-      "interpolate", ["linear"], ["coalesce", ["get", "value"], 0],
-      0, "#e5e7eb",
-      100, "#1d4ed8",
+      "interpolate", ["linear"],
+      ["coalesce", ["get", ["get", "ADM0_A3"], ["literal", usersByCountry]], 0],
+      0, "#e5e5e5",
+      12400, "#525252",
     ],
   }}
 />
@@ -144,3 +148,33 @@ worker-src 'self' blob:;
 ```
 
 Add your basemap host too. To self-host the worker, copy `maplibre-gl-worker.mjs` and `maplibre-gl-shared.mjs` from `node_modules/maplibre-gl/dist/` into `public/`, side by side. Then change the worker URL in `loadMapLibre()` near the top of `map.tsx` to `lib.setWorkerUrl("/maplibre-gl-worker.mjs")`.
+
+## Going to production
+
+The default basemap runs on CARTO's servers under their terms (https://carto.com/legal/basemap-terms/). Before shipping:
+
+- **Usage:** 1 million free tile requests a month for commercial use, 5 million for non-commercial. Commercial use above that needs a paid plan.
+- **Attribution:** CARTO and OpenStreetMap must stay credited on the map. Don't hide it.
+- **API key:** without one, CARTO may watermark the tiles. Keys are free (https://carto.com/basemaps/apikey/) and can be restricted to your domain. Pass it in the style URLs:
+
+```tsx
+const carto = "https://basemaps.cartocdn.com/gl";
+
+<Map
+  styles={{
+    light: `${carto}/positron-gl-style/style.json?key=YOUR_KEY`,
+    dark: `${carto}/dark-matter-gl-style/style.json?key=YOUR_KEY`,
+  }}
+/>
+```
+
+You're not tied to CARTO. `styles` takes any MapLibre style, so you can switch to other tiles at any time. OpenFreeMap (https://openfreemap.org) is free with no API key and no request limits:
+
+```tsx
+<Map
+  styles={{
+    light: "https://tiles.openfreemap.org/styles/positron",
+    dark: "https://tiles.openfreemap.org/styles/dark",
+  }}
+/>
+```

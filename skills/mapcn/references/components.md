@@ -2,7 +2,7 @@
 
 All exports come from `@/components/ui/map`, installed by `npx shadcn@latest add @mapcn/map`. Every prop is typed and commented in that file, so read it for exact props. Prop types are exported too (`MapProps`, `MapMarkerProps`, …), along with `MapRef` for `<Map ref>` and `MapViewport`.
 
-Examples link to the source of the demos in the docs. Fetch one only when you need a full working version. If a link fails, the docs page above shows the same example. They import from `@/registry/map`, which is `@/components/ui/map` in an installed project.
+Examples link to the source of the demos in the docs. Fetch one only when you need a full working version. If a link fails, the docs page above shows the same example. They import from `@/registry/map`, which is `@/components/ui/map` in an installed project. Other `@/components/ui/*` imports are shadcn/ui components; add any that are missing with `npx shadcn@latest add <name>`.
 
 ## Map
 
@@ -14,8 +14,6 @@ Docs: https://mapcn.dev/docs/basic-map
 Examples:
 - https://raw.githubusercontent.com/AnmolSaini16/mapcn/3f936354c540d0a71acb2363e4c888f7e778d02e/src/app/(main)/docs/_components/examples/basic-map-example.tsx
 - https://raw.githubusercontent.com/AnmolSaini16/mapcn/3f936354c540d0a71acb2363e4c888f7e778d02e/src/app/(main)/docs/_components/examples/controlled-map-example.tsx
-- https://raw.githubusercontent.com/AnmolSaini16/mapcn/3f936354c540d0a71acb2363e4c888f7e778d02e/src/app/(main)/docs/_components/examples/custom-style-example.tsx
-- https://raw.githubusercontent.com/AnmolSaini16/mapcn/3f936354c540d0a71acb2363e4c888f7e778d02e/src/app/(main)/docs/_components/examples/blank-map-example.tsx
 
 ## Controls
 
@@ -102,7 +100,22 @@ Docs: https://mapcn.dev/docs/clusters
 Examples:
 - https://raw.githubusercontent.com/AnmolSaini16/mapcn/3f936354c540d0a71acb2363e4c888f7e778d02e/src/app/(main)/docs/_components/examples/cluster-example.tsx
 
-## Advanced
+## Styling
+
+Docs: https://mapcn.dev/docs/styling
+
+Examples:
+- https://raw.githubusercontent.com/AnmolSaini16/mapcn/3f936354c540d0a71acb2363e4c888f7e778d02e/src/app/(main)/docs/_components/examples/styling-example.tsx
+
+## Basemaps
+
+Docs: https://mapcn.dev/docs/basemaps
+
+Examples:
+- https://raw.githubusercontent.com/AnmolSaini16/mapcn/3f936354c540d0a71acb2363e4c888f7e778d02e/src/app/(main)/docs/_components/examples/blank-map-example.tsx
+- https://raw.githubusercontent.com/AnmolSaini16/mapcn/3f936354c540d0a71acb2363e4c888f7e778d02e/src/app/(main)/docs/_components/examples/custom-style-example.tsx
+
+## Using MapLibre
 
 Docs: https://mapcn.dev/docs/advanced-usage
 

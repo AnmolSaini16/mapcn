@@ -14,7 +14,7 @@ import { getExampleSource } from "../_components/get-example-source";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Advanced",
+  title: "Using MapLibre",
 };
 
 const refCode = `import { Map, type MapRef } from "@/components/ui/map";
@@ -69,9 +69,10 @@ export default function AdvancedPage() {
 
   return (
     <DocsLayout
-      title="Advanced"
+      title="Using MapLibre"
       description="Access the underlying MapLibre GL instance for advanced customization."
-      prev={{ title: "Clusters", href: "/docs/clusters" }}
+      prev={{ title: "Basemaps", href: "/docs/basemaps" }}
+      next={{ title: "Web Worker", href: "/docs/web-worker" }}
     >
       <DocsSection>
         <p>

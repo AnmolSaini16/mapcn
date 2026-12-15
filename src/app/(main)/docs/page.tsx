@@ -106,39 +106,10 @@ export default function IntroductionPage() {
 
       <DocsSection title="Any Map Style">
         <p>
-          mapcn works with any{" "}
-          <TextLink href="https://maplibre.org/maplibre-style-spec/">
-            MapLibre-compatible tiles
-          </TextLink>
-          . This means you can use tiles from virtually any provider:
+          mapcn works with any MapLibre-compatible tiles, so you can keep the
+          free default, start from a blank canvas, or bring your own provider.
+          See <TextLink href="/docs/basemaps">Basemaps</TextLink>.
         </p>
-        <ul>
-          <li>
-            <TextLink href="https://www.openstreetmap.org">
-              OpenStreetMap
-            </TextLink>{" "}
-            - Community-driven, open-source map data
-          </li>
-          <li>
-            <TextLink href="https://carto.com/basemaps">Carto</TextLink> -
-            Clean, minimal basemaps perfect for data visualization
-          </li>
-          <li>
-            <TextLink href="https://www.maptiler.com">MapTiler</TextLink> -
-            Beautiful vector tiles with extensive customization options
-          </li>
-          <li>
-            <TextLink href="https://stadiamaps.com">Stadia Maps</TextLink> -
-            Fast, reliable tile hosting with multiple styles
-          </li>
-          <li>
-            <TextLink href="https://www.thunderforest.com">
-              Thunderforest
-            </TextLink>{" "}
-            - Specialized maps for outdoors, cycling, and transport
-          </li>
-          <li>And any other provider that supports the MapLibre style spec</li>
-        </ul>
       </DocsSection>
 
       <DocsSection title="Features">
