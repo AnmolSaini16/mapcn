@@ -37,7 +37,7 @@ export function DocsSidebar() {
 
   return (
     <Sidebar
-      className="sticky top-16 z-30 -ml-4 hidden h-[calc(100svh-9.5rem)] shrink-0 overscroll-none bg-transparent lg:flex"
+      className="sticky top-16 z-30 -ml-4 hidden h-[calc(100svh-9.5rem)] w-56 shrink-0 overscroll-none bg-transparent lg:flex"
       collapsible="none"
     >
       <SidebarContent
