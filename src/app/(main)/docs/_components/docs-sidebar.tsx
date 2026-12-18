@@ -54,7 +54,7 @@ export function DocsSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={pathname === item.href}
-                      className="text-foreground hover:bg-sidebar-accent/50 active:bg-sidebar-accent/50 h-9 data-[active=true]:font-medium"
+                      className="text-foreground hover:bg-sidebar-accent/50 active:bg-sidebar-accent/50 data-[active=true]:font-medium"
                     >
                       <Link
                         href={item.href}

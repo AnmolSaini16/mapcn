@@ -27,6 +27,7 @@ export function ComponentPreviewClient({
 
   return (
     <div
+      data-slot="docs-block"
       className={cn("bg-code overflow-hidden rounded-lg", className)}
       style={{ "--preview-height": height } as React.CSSProperties}
     >

@@ -41,7 +41,7 @@ function DocsTitle({ title, description, action }: DocsTitleProps) {
         </h1>
         {action}
       </div>
-      <p className="text-muted-foreground text-base leading-relaxed">
+      <p className="text-muted-foreground text-lg leading-relaxed">
         {description}
       </p>
     </div>
@@ -96,7 +96,7 @@ export function DocsLayout({
 
   return (
     <div className="flex min-w-0 flex-1">
-      <div className="mx-auto flex max-w-[54rem] min-w-0 flex-1 flex-col pt-10 pb-20 lg:px-12 lg:pt-14">
+      <div className="mx-auto flex max-w-[55rem] min-w-0 flex-1 flex-col pt-10 pb-20 lg:px-12 lg:pt-14">
         <DocsTitle title={title} description={description} action={action} />
         <div className="mt-12 mb-16 space-y-14 [&>*:has(+[data-slot=docs-note])]:mb-6">
           {children}
@@ -175,7 +175,7 @@ export function DocsSection({ title, children }: DocsSectionProps) {
           </a>
         </div>
       )}
-      <div className="[&_em]:text-muted-foreground space-y-4 text-[15px] leading-[1.75] [&_strong]:font-medium [&>ol]:list-decimal [&>ol]:space-y-2 [&>ol]:pl-5 [&>ol>li]:leading-[1.75] [&>p]:leading-[1.75] [&>ul]:list-disc [&>ul]:space-y-2 [&>ul]:pl-5 [&>ul>li]:leading-[1.75]">
+      <div className="[&_em]:text-muted-foreground space-y-4 leading-[1.75] [&_strong]:font-medium [&>*:has(+[data-slot=docs-block])]:mb-6 [&>[data-slot=docs-block]:not(:last-child)]:mb-6 [&>ol]:list-decimal [&>ol]:space-y-2 [&>ol]:pl-5 [&>ol>li]:leading-[1.75] [&>p]:leading-[1.75] [&>ul]:list-disc [&>ul]:space-y-2 [&>ul]:pl-5 [&>ul>li]:leading-[1.75]">
         {children}
       </div>
     </section>
@@ -191,7 +191,7 @@ export function DocsNote({ children }: DocsNoteProps) {
   return (
     <div
       data-slot="docs-note"
-      className="bg-surface text-foreground/80 [&_strong]:text-foreground rounded-lg px-5 py-4 text-[15px] leading-[1.75] [&_strong]:font-medium"
+      className="bg-surface text-foreground/80 [&_strong]:text-foreground rounded-lg px-5 py-4 leading-[1.75] [&_strong]:font-medium"
     >
       {children}
     </div>

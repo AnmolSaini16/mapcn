@@ -28,7 +28,7 @@ export interface SiteStat {
 }
 
 export const sponsorship: Sponsorship = {
-  price: 249,
+  price: 199,
   slots: 4,
   productId: "pdt_0NrCHKLSFIlwdqu4AKpL4",
   perks: [
