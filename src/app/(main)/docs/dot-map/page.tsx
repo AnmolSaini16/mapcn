@@ -1,4 +1,5 @@
 import { DocsLayout, DocsSection, DocsCode } from "../_components/docs";
+import { CodeBlock } from "../_components/code-block";
 import { ComponentPreview } from "../_components/component-preview";
 import { DotMapExample } from "../_components/examples/dot-map-example";
 import { DotMapGlobeExample } from "../_components/examples/dot-map-globe-example";
@@ -11,6 +12,12 @@ export const metadata: Metadata = {
   title: "Dot Map",
 };
 
+const usageCode = `import { Map, MapDots } from "@/components/ui/map";
+
+<Map blank>
+  <MapDots data={countries} spacing={2} size={0.5} />
+</Map>`;
+
 export default function DotMapPage() {
   const dotMapSource = getExampleSource("dot-map-example.tsx");
   const highlightSource = getExampleSource("dot-map-highlight-example.tsx");
@@ -19,21 +26,25 @@ export default function DotMapPage() {
   return (
     <DocsLayout
       title="Dot Map"
-      description="Fill GeoJSON polygons with a grid of dots."
+      description="A world map, or any set of shapes, drawn as a grid of dots."
       prev={{ title: "GeoJSON", href: "/docs/geojson" }}
       next={{ title: "Clusters", href: "/docs/clusters" }}
     >
       <DocsSection>
-        <p>
-          <DocsCode>MapDots</DocsCode> takes a GeoJSON{" "}
-          <DocsCode>FeatureCollection</DocsCode> of polygons and draws them as
-          evenly spaced dots. Drop it inside a <DocsCode>blank</DocsCode>{" "}
-          <DocsCode>Map</DocsCode>, and set <DocsCode>spacing</DocsCode> and{" "}
-          <DocsCode>size</DocsCode> to change the density and dot size.
-        </p>
-        <ComponentPreview code={dotMapSource} height="min(420px, 60vw)">
+        <ComponentPreview code={dotMapSource} height="min(400px, 60vw)">
           <DotMapExample />
         </ComponentPreview>
+      </DocsSection>
+
+      <DocsSection title="Usage">
+        <CodeBlock code={usageCode} />
+        <p>
+          Dots match your theme by default. Recolor them with{" "}
+          <DocsCode>paint</DocsCode>. <DocsCode>spacing</DocsCode> is the
+          distance between dots in degrees, so a lower value gives more dots.{" "}
+          <DocsCode>size</DocsCode> is how big each dot is, from 0 to 1, where 1
+          makes them touch.
+        </p>
       </DocsSection>
 
       <DocsSection title="Highlight Countries">
@@ -47,7 +58,7 @@ export default function DotMapPage() {
           <TextLink href="/docs/geojson">MapGeoJSON</TextLink> when every
           country needs to show.
         </p>
-        <ComponentPreview code={highlightSource} height="min(420px, 60vw)">
+        <ComponentPreview code={highlightSource} height="min(400px, 60vw)">
           <DotMapHighlightExample />
         </ComponentPreview>
       </DocsSection>

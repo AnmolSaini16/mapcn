@@ -8,7 +8,7 @@ export function StandalonePopupExample() {
   const [showPopup, setShowPopup] = useState(true);
 
   return (
-    <div className="relative h-[420px] w-full">
+    <div className="relative h-[400px] w-full">
       <Map center={[-74.006, 40.7128]} zoom={13}>
         {showPopup && (
           <MapPopup

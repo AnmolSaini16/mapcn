@@ -116,7 +116,7 @@ export function InteractiveArcExample() {
   }, []);
 
   return (
-    <div className="relative h-[420px] w-full">
+    <div className="relative h-[400px] w-full">
       <Map center={[20, 20]} zoom={0.6}>
         <MapArc<Lane>
           data={lanes}

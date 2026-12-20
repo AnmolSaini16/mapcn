@@ -294,15 +294,9 @@ export default function ApiReferencePage() {
           <TextLink href="https://maplibre.org/maplibre-gl-js/docs/API/type-aliases/PopupOptions/">
             PopupOptions
           </TextLink>{" "}
-          from MapLibre GL (excluding <DocsCode>className</DocsCode> and{" "}
-          <DocsCode>closeButton</DocsCode>).
+          from MapLibre GL, plus the props below. Popups use your theme instead
+          of MapLibre&apos;s default styles.
         </p>
-        <DocsNote>
-          MapLibre&apos;s own <DocsCode>className</DocsCode> and{" "}
-          <DocsCode>closeButton</DocsCode> options are excluded to prevent style
-          conflicts. Use the component&apos;s props of the same name instead.
-          MapLibre&apos;s default popup styles are reset via CSS.
-        </DocsNote>
         <DocsPropTable
           props={[
             {
@@ -336,17 +330,10 @@ export default function ApiReferencePage() {
           <TextLink href="https://maplibre.org/maplibre-gl-js/docs/API/type-aliases/PopupOptions/">
             PopupOptions
           </TextLink>{" "}
-          from MapLibre GL (excluding <DocsCode>className</DocsCode>,{" "}
-          <DocsCode>closeButton</DocsCode>, and{" "}
-          <DocsCode>closeOnClick</DocsCode> as tooltips auto-dismiss on hover
-          out).
+          from MapLibre GL (excluding <DocsCode>closeButton</DocsCode> and{" "}
+          <DocsCode>closeOnClick</DocsCode>). Tooltips use your theme instead of
+          MapLibre&apos;s default styles.
         </p>
-        <DocsNote>
-          MapLibre&apos;s own <DocsCode>className</DocsCode> and{" "}
-          <DocsCode>closeButton</DocsCode> options are excluded to prevent style
-          conflicts. Use the component&apos;s <DocsCode>className</DocsCode>{" "}
-          instead. MapLibre&apos;s default popup styles are reset via CSS.
-        </DocsNote>
         <DocsPropTable
           props={[
             {
@@ -402,15 +389,9 @@ export default function ApiReferencePage() {
           <TextLink href="https://maplibre.org/maplibre-gl-js/docs/API/type-aliases/PopupOptions/">
             PopupOptions
           </TextLink>{" "}
-          from MapLibre GL (excluding <DocsCode>className</DocsCode> and{" "}
-          <DocsCode>closeButton</DocsCode>).
+          from MapLibre GL, plus the props below. Popups use your theme instead
+          of MapLibre&apos;s default styles.
         </p>
-        <DocsNote>
-          MapLibre&apos;s own <DocsCode>className</DocsCode> and{" "}
-          <DocsCode>closeButton</DocsCode> options are excluded to prevent style
-          conflicts. Use the component&apos;s props of the same name instead.
-          MapLibre&apos;s default popup styles are reset via CSS.
-        </DocsNote>
         <DocsPropTable
           props={[
             {

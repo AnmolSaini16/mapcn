@@ -12,7 +12,7 @@ export function ControlledMapExample() {
   });
 
   return (
-    <div className="relative h-[420px] w-full">
+    <div className="relative h-[400px] w-full">
       <Map viewport={viewport} onViewportChange={setViewport} />
       <div className="bg-background/80 absolute top-2 left-2 z-10 flex flex-wrap gap-x-3 gap-y-1 rounded border px-2 py-1.5 font-mono text-xs backdrop-blur">
         <span>

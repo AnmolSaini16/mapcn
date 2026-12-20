@@ -26,7 +26,7 @@ const area: GeoJSON.FeatureCollection = {
 
 export function MapOverlayExample() {
   return (
-    <div className="h-[420px] w-full">
+    <div className="h-[400px] w-full">
       {/* Default basemap with a translucent GeoJSON polygon on top. */}
       <Map center={[-122.41, 37.772]} zoom={12}>
         <MapGeoJSON

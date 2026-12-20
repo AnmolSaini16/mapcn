@@ -27,7 +27,7 @@ const arcs = destinations.map((dest) => ({
 
 export function ArcExample() {
   return (
-    <div className="h-[420px] w-full">
+    <div className="h-[400px] w-full">
       <Map center={[hub.lng, hub.lat]} zoom={1} projection={{ type: "globe" }}>
         <MapArc
           data={arcs}

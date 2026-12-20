@@ -24,8 +24,8 @@ const locations = [
 
 export function MarkersExample() {
   return (
-    <div className="h-[420px] w-full">
-      <Map center={[-73.98, 40.76]} zoom={12}>
+    <div className="h-[400px] w-full">
+      <Map center={[-73.9755, 40.7657]} zoom={12}>
         {locations.map((location) => (
           <MapMarker
             key={location.id}

@@ -45,7 +45,7 @@ export function RouteProgressExample() {
   const [progress, setProgress] = useState(0.45);
 
   return (
-    <div className="relative h-[420px] w-full">
+    <div className="relative h-[400px] w-full">
       <Map center={[-122.4008, 37.7996]} zoom={14.2}>
         <MapRoute
           coordinates={route}

@@ -5,6 +5,7 @@ import {
   DocsNote,
 } from "../_components/docs";
 import { TextLink } from "@/components/text-link";
+import { CodeBlock } from "../_components/code-block";
 import { ComponentPreview } from "../_components/component-preview";
 import { MarkersExample } from "../_components/examples/markers-example";
 import { PopupExample } from "../_components/examples/popup-example";
@@ -16,6 +17,22 @@ export const metadata: Metadata = {
   title: "Markers",
 };
 
+const usageCode = `import {
+  Map,
+  MapMarker,
+  MarkerContent,
+  MarkerPopup,
+  MarkerTooltip,
+} from "@/components/ui/map";
+
+<Map>
+  <MapMarker longitude={-73.9857} latitude={40.7484}>
+    <MarkerContent />
+    <MarkerTooltip>Empire State Building</MarkerTooltip>
+    <MarkerPopup>Opened in 1931</MarkerPopup>
+  </MapMarker>
+</Map>`;
+
 export default function MarkersPage() {
   const markersSource = getExampleSource("markers-example.tsx");
   const popupSource = getExampleSource("popup-example.tsx");
@@ -26,36 +43,32 @@ export default function MarkersPage() {
   return (
     <DocsLayout
       title="Markers"
-      description="Add interactive markers to your map with popups and tooltips."
+      description="Pin anything to a location, with popups and tooltips."
       prev={{ title: "Controls", href: "/docs/controls" }}
       next={{ title: "Popups", href: "/docs/popups" }}
     >
       <DocsSection>
-        <p>
-          Use <DocsCode>MapMarker</DocsCode> to place markers on the map. Each
-          marker can have custom content, popups that open on click, and
-          tooltips that appear on hover.
-        </p>
-      </DocsSection>
-
-      <DocsNote>
-        <strong>Performance tip:</strong> <DocsCode>MapMarker</DocsCode> is
-        DOM-based and works best for a few hundred markers. For larger datasets,
-        see the{" "}
-        <TextLink href="/docs/advanced-usage#example-markers-via-layers">
-          GeoJSON layers example
-        </TextLink>{" "}
-        instead. Rendering many DOM markers can make the browser sluggish.
-      </DocsNote>
-
-      <DocsSection title="Basic Example">
-        <p>
-          Simple markers with tooltips and popups showing location information.
-        </p>
         <ComponentPreview code={markersSource}>
           <MarkersExample />
         </ComponentPreview>
       </DocsSection>
+
+      <DocsSection title="Usage">
+        <CodeBlock code={usageCode} />
+        <p>
+          <DocsCode>MarkerContent</DocsCode> is a dot by default. Pass children
+          to use your own marker.
+        </p>
+      </DocsSection>
+
+      <DocsNote>
+        <strong>Performance tip:</strong> <DocsCode>MapMarker</DocsCode> works
+        best for up to a few hundred markers. For larger datasets, use{" "}
+        <TextLink href="/docs/advanced-usage#example-markers-via-layers">
+          map layers
+        </TextLink>{" "}
+        instead.
+      </DocsNote>
 
       <DocsSection title="Rich Popups">
         <p>

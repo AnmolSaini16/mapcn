@@ -11,7 +11,7 @@ export function Header({ className }: { className?: string }) {
   return (
     <header
       className={cn(
-        "bg-background/85 supports-backdrop-filter:bg-background/70 sticky top-0 z-50 h-14 w-full backdrop-blur",
+        "bg-background/85 supports-backdrop-filter:bg-background/70 sticky top-0 z-50 h-16 w-full backdrop-blur",
         className,
       )}
     >

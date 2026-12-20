@@ -26,7 +26,7 @@ export function CustomStyleExample() {
   }, [is3D]);
 
   return (
-    <div className="relative h-[420px] w-full">
+    <div className="relative h-[400px] w-full">
       <Map
         ref={mapRef}
         center={[-0.1276, 51.5074]}

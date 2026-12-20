@@ -1,4 +1,6 @@
 import { DocsLayout, DocsSection, DocsCode } from "../_components/docs";
+import { TextLink } from "@/components/text-link";
+import { CodeBlock } from "../_components/code-block";
 import { ComponentPreview } from "../_components/component-preview";
 import { RouteExample } from "../_components/examples/route-example";
 import { RouteProgressExample } from "../_components/examples/route-progress-example";
@@ -10,6 +12,20 @@ export const metadata: Metadata = {
   title: "Routes",
 };
 
+const usageCode = `import { Map, MapRoute } from "@/components/ui/map";
+
+<Map center={[-73.98, 40.75]} zoom={11}>
+  <MapRoute
+    coordinates={[
+      [-74.006, 40.7128],
+      [-73.9857, 40.7484],
+      [-73.9654, 40.7829],
+    ]}
+    color="#3b82f6"
+    width={4}
+  />
+</Map>`;
+
 export default function RoutesPage() {
   const routeSource = getExampleSource("route-example.tsx");
   const routeProgressSource = getExampleSource("route-progress-example.tsx");
@@ -18,23 +34,23 @@ export default function RoutesPage() {
   return (
     <DocsLayout
       title="Routes"
-      description="Draw lines and paths connecting coordinates on the map."
+      description="Draw directions, trails, or any path through a list of points."
       prev={{ title: "Popups", href: "/docs/popups" }}
       next={{ title: "Arcs", href: "/docs/arcs" }}
     >
       <DocsSection>
-        <p>
-          Use <DocsCode>MapRoute</DocsCode> to draw lines connecting a series of
-          coordinates. Perfect for showing directions, trails, or any path
-          between points.
-        </p>
-      </DocsSection>
-
-      <DocsSection title="Basic Route">
-        <p>Draw a route with numbered stop markers along the path.</p>
         <ComponentPreview code={routeSource}>
           <RouteExample />
         </ComponentPreview>
+      </DocsSection>
+
+      <DocsSection title="Usage">
+        <CodeBlock code={usageCode} />
+        <p>
+          The line goes straight from point to point. To follow roads, pass it
+          coordinates from a routing service, as in{" "}
+          <TextLink href="#route-planning">Route Planning</TextLink>.
+        </p>
       </DocsSection>
 
       <DocsSection title="Route Progress">

@@ -35,7 +35,7 @@ interface DocsTitleProps {
 function DocsTitle({ title, description, action }: DocsTitleProps) {
   return (
     <div className="space-y-2">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <h1 className="text-foreground text-3xl font-[550] tracking-[-0.03em] md:text-[2rem]/9">
           {title}
         </h1>
@@ -96,7 +96,7 @@ export function DocsLayout({
 
   return (
     <div className="flex min-w-0 flex-1">
-      <div className="mx-auto flex max-w-[55rem] min-w-0 flex-1 flex-col pt-10 pb-20 lg:px-12 lg:pt-14">
+      <div className="mx-auto flex max-w-[49rem] min-w-0 flex-1 flex-col pt-10 pb-20 lg:pt-14 lg:pl-8 xl:pr-8">
         <DocsTitle title={title} description={description} action={action} />
         <div className="mt-12 mb-16 space-y-14 [&>*:has(+[data-slot=docs-note])]:mb-6">
           {children}
@@ -135,8 +135,8 @@ export function DocsLayout({
         <DocsSponsors className="mt-12 xl:hidden" />
       </div>
 
-      <aside className="hidden w-52 shrink-0 xl:block">
-        <div className="sticky top-14 -mx-3 flex max-h-[calc(100svh-7rem)] flex-col gap-8 pt-14">
+      <aside className="hidden w-60 shrink-0 pl-8 xl:block">
+        <div className="sticky top-16 -mx-3 flex max-h-[calc(100svh-7rem)] flex-col gap-8 pt-15">
           {tocItems.length > 0 && (
             <div className="scroll-fade no-scrollbar min-h-0 overflow-y-auto px-3">
               <DocsToc items={tocItems} />
@@ -160,7 +160,7 @@ interface DocsSectionProps {
 export function DocsSection({ title, children }: DocsSectionProps) {
   const id = title ? slugify(title) : undefined;
   return (
-    <section className="scroll-m-24 space-y-4" id={id}>
+    <section className="scroll-m-24 space-y-5" id={id}>
       {title && (
         <div className="group flex w-fit items-baseline gap-2">
           <h2 className="text-foreground text-xl font-semibold tracking-tight">
@@ -191,7 +191,7 @@ export function DocsNote({ children }: DocsNoteProps) {
   return (
     <div
       data-slot="docs-note"
-      className="bg-surface text-foreground/80 [&_strong]:text-foreground rounded-lg px-5 py-4 leading-[1.75] [&_strong]:font-medium"
+      className="bg-surface text-foreground/80 [&_strong]:text-foreground rounded-lg px-4 py-3 text-[0.9375rem] leading-relaxed [&_strong]:font-medium"
     >
       {children}
     </div>

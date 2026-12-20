@@ -1,5 +1,6 @@
 import { DocsLayout, DocsSection, DocsCode } from "../_components/docs";
 import { TextLink } from "@/components/text-link";
+import { CodeBlock } from "../_components/code-block";
 import { ComponentPreview } from "../_components/component-preview";
 import { BasicMapExample } from "../_components/examples/basic-map-example";
 import { ControlledMapExample } from "../_components/examples/controlled-map-example";
@@ -10,6 +11,12 @@ export const metadata: Metadata = {
   title: "Map",
 };
 
+const usageCode = `import { Map } from "@/components/ui/map";
+
+<div className="h-[400px]">
+  <Map center={[-74.006, 40.7128]} zoom={12} />
+</div>`;
+
 export default function BasicMapPage() {
   const basicMapSource = getExampleSource("basic-map-example.tsx");
   const controlledMapSource = getExampleSource("controlled-map-example.tsx");
@@ -17,18 +24,26 @@ export default function BasicMapPage() {
   return (
     <DocsLayout
       title="Map"
-      description="The simplest way to add an interactive map to your application."
+      description="An interactive map that follows your light and dark theme."
       prev={{ title: "API Reference", href: "/docs/api-reference" }}
       next={{ title: "Controls", href: "/docs/controls" }}
     >
-      <DocsSection title="Basic Usage">
+      <DocsSection>
+        <ComponentPreview code={basicMapSource}>
+          <BasicMapExample />
+        </ComponentPreview>
         <p>
           The <DocsCode>Map</DocsCode> component handles MapLibre GL setup,
           theming, and provides context for child components.
         </p>
-        <ComponentPreview code={basicMapSource}>
-          <BasicMapExample />
-        </ComponentPreview>
+      </DocsSection>
+
+      <DocsSection title="Usage">
+        <CodeBlock code={usageCode} />
+        <p>
+          <DocsCode>Map</DocsCode> fills its parent, so set a height on the
+          parent. Coordinates are <DocsCode>[longitude, latitude]</DocsCode>.
+        </p>
       </DocsSection>
 
       <DocsSection title="Controlled Mode">

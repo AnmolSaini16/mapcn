@@ -24,12 +24,13 @@ export function DotMapHighlightExample() {
   );
 
   return (
-    <div className="h-[min(420px,60vw)] w-full">
+    <div className="h-[min(400px,60vw)] w-full">
       <Map
         blank
+        className="mx-auto aspect-3/2 w-auto max-w-full"
         bounds={[
           [-170, -57],
-          [180, 78],
+          [170, 84],
         ]}
         interactive={false}
       >

@@ -35,7 +35,7 @@ const colors = {
 
 export function BlankMapExample() {
   return (
-    <div className="h-[min(420px,60vw)] w-full">
+    <div className="h-[min(400px,60vw)] w-full">
       <Map
         blank
         bounds={[

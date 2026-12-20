@@ -147,7 +147,7 @@ function MarkersLayer() {
 
 export function LayerMarkersExample() {
   return (
-    <div className="h-[420px] w-full">
+    <div className="h-[400px] w-full">
       <Map center={[-73.98, 40.75]} zoom={11}>
         <MarkersLayer />
       </Map>

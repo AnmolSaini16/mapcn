@@ -1,5 +1,6 @@
 import { DocsLayout, DocsSection, DocsCode } from "../_components/docs";
 import { TextLink } from "@/components/text-link";
+import { CodeBlock } from "../_components/code-block";
 import { ComponentPreview } from "../_components/component-preview";
 import { ArcExample } from "../_components/examples/arc-example";
 import { InteractiveArcExample } from "../_components/examples/interactive-arc-example";
@@ -10,6 +11,20 @@ export const metadata: Metadata = {
   title: "Arcs",
 };
 
+const usageCode = `import { Map, MapArc } from "@/components/ui/map";
+
+<Map>
+  <MapArc
+    data={[
+      {
+        id: "london-tokyo",
+        from: [-0.1276, 51.5074],
+        to: [139.6917, 35.6895],
+      },
+    ]}
+  />
+</Map>`;
+
 export default function ArcsPage() {
   const arcSource = getExampleSource("arc-example.tsx");
   const interactiveArcSource = getExampleSource("interactive-arc-example.tsx");
@@ -17,29 +32,23 @@ export default function ArcsPage() {
   return (
     <DocsLayout
       title="Arcs"
-      description="Draw curved connections between two coordinates with hover and click support."
+      description="Curved lines between two places, for flights, shipping, or any connection."
       prev={{ title: "Routes", href: "/docs/routes" }}
       next={{ title: "GeoJSON", href: "/docs/geojson" }}
     >
       <DocsSection>
-        <p>
-          Use <DocsCode>MapArc</DocsCode> to draw curved lines between
-          coordinate pairs. Arcs are great for showing flight paths, shipping
-          lanes, or any origin–destination connection where a straight line
-          would feel flat.
-        </p>
-      </DocsSection>
-
-      <DocsSection title="Basic Arc">
-        <p>
-          Pass an array of arcs to the <DocsCode>data</DocsCode> prop. Each arc
-          needs a unique <DocsCode>id</DocsCode> and <DocsCode>from</DocsCode> /{" "}
-          <DocsCode>to</DocsCode> coordinates as{" "}
-          <DocsCode>[longitude, latitude]</DocsCode> tuples.
-        </p>
         <ComponentPreview code={arcSource}>
           <ArcExample />
         </ComponentPreview>
+      </DocsSection>
+
+      <DocsSection title="Usage">
+        <CodeBlock code={usageCode} />
+        <p>
+          Each arc needs a unique <DocsCode>id</DocsCode>. See the{" "}
+          <TextLink href="/docs/api-reference#maparc">API Reference</TextLink>{" "}
+          for curvature, styling, and all other props.
+        </p>
       </DocsSection>
 
       <DocsSection title="Interactive Arcs">

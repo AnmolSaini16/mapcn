@@ -19,7 +19,7 @@ export function ComponentPreviewClient({
   children,
   code,
   highlightedCode,
-  height = "420px",
+  height = "400px",
   className,
 }: ComponentPreviewClientProps) {
   const [expanded, setExpanded] = useState(false);
@@ -28,7 +28,10 @@ export function ComponentPreviewClient({
   return (
     <div
       data-slot="docs-block"
-      className={cn("bg-code overflow-hidden rounded-lg", className)}
+      className={cn(
+        "bg-code overflow-hidden rounded-lg not-last:mb-8!",
+        className,
+      )}
       style={{ "--preview-height": height } as React.CSSProperties}
     >
       <div className="bg-background h-(--preview-height) overflow-hidden rounded-lg border *:h-full!">
@@ -43,7 +46,7 @@ export function ComponentPreviewClient({
           id={codeId}
           className={cn(
             expanded
-              ? "max-h-[420px] overflow-auto"
+              ? "max-h-[400px] overflow-auto"
               : "max-h-24 overflow-hidden",
           )}
           html={highlightedCode}

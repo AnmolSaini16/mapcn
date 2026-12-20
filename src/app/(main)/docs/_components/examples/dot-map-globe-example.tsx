@@ -35,12 +35,12 @@ export function DotMapGlobeExample() {
   const world = useWorldData();
 
   return (
-    <div className="h-[420px] w-full">
+    <div className="h-[400px] w-full">
       <Map
         blank
         projection={{ type: "globe" }}
         center={[2, 26]}
-        zoom={1.25}
+        zoom={1.1}
         scrollZoom={false}
         doubleClickZoom={false}
         touchZoomRotate={false}

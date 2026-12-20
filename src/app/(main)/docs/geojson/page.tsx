@@ -1,5 +1,6 @@
 import { DocsLayout, DocsSection, DocsCode } from "../_components/docs";
 import { TextLink } from "@/components/text-link";
+import { CodeBlock } from "../_components/code-block";
 import { ComponentPreview } from "../_components/component-preview";
 import { GeoJSONExample } from "../_components/examples/geojson-example";
 import { MapOverlayExample } from "../_components/examples/map-overlay-example";
@@ -10,6 +11,12 @@ export const metadata: Metadata = {
   title: "GeoJSON",
 };
 
+const usageCode = `import { Map, MapGeoJSON } from "@/components/ui/map";
+
+<Map blank>
+  <MapGeoJSON data="/regions.geojson" />
+</Map>`;
+
 export default function GeoJSONPage() {
   const geojsonSource = getExampleSource("geojson-example.tsx");
   const overlaySource = getExampleSource("map-overlay-example.tsx");
@@ -17,41 +24,34 @@ export default function GeoJSONPage() {
   return (
     <DocsLayout
       title="GeoJSON"
-      description="Render arbitrary GeoJSON as fill and outline layers for choropleths and region maps."
+      description="Draw countries, regions, and zones from GeoJSON data."
       prev={{ title: "Arcs", href: "/docs/arcs" }}
       next={{ title: "Dot Map", href: "/docs/dot-map" }}
     >
       <DocsSection>
-        <p>
-          Use <DocsCode>MapGeoJSON</DocsCode> to draw polygons, lines, and
-          points from a GeoJSON source as themed fill + outline layers.
-        </p>
+        <ComponentPreview code={geojsonSource} height="min(400px, 60vw)">
+          <GeoJSONExample />
+        </ComponentPreview>
       </DocsSection>
 
-      <DocsSection title="Basic GeoJSON">
+      <DocsSection title="Usage">
+        <CodeBlock code={usageCode} />
         <p>
-          Point <DocsCode>data</DocsCode> at a GeoJSON URL and the layer renders
-          with a theme-aware monochrome fill and hairline outline out of the
-          box, no styling required. Here it loads world map onto a{" "}
-          <DocsCode>blank</DocsCode> map.
-        </p>
-        <p>
-          Change the look with <DocsCode>fillPaint</DocsCode> and{" "}
-          <DocsCode>linePaint</DocsCode>. To color areas by value, use a{" "}
+          Shapes match your theme by default. Restyle them with{" "}
+          <DocsCode>fillPaint</DocsCode> and <DocsCode>linePaint</DocsCode>, or
+          pass <DocsCode>false</DocsCode> to hide either one. To color areas by
+          value, use a{" "}
           <TextLink href="https://maplibre.org/maplibre-style-spec/expressions/">
             MapLibre expression
           </TextLink>
           .
         </p>
-        <ComponentPreview code={geojsonSource}>
-          <GeoJSONExample />
-        </ComponentPreview>
       </DocsSection>
 
       <DocsSection title="Overlay on a Map">
         <p>
-          Overlay shapes and regions on a map - highlight an area, outline a
-          zone, or trace a boundary.
+          Leave out <DocsCode>blank</DocsCode> to draw shapes over the street
+          map, such as a highlighted area or a delivery zone.
         </p>
         <ComponentPreview code={overlaySource}>
           <MapOverlayExample />

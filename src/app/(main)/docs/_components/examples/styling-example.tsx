@@ -18,7 +18,7 @@ const zoneColors = {
 
 export function StylingExample() {
   return (
-    <div className="h-[420px] w-full">
+    <div className="h-[400px] w-full">
       <Map center={[store.lng, store.lat]} zoom={13.2}>
         <DeliveryZone />
 
