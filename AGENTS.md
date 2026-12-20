@@ -73,6 +73,12 @@ src/
 - All site navigation is centralized in `src/lib/site-navigation.ts`
 - Docs sidebar nav uses `docsNavigation`, command search uses `siteNavigation`
 
+### Docs markdown
+
+- "Copy page" and the `/docs/*.md` routes build their markdown from each docs page's JSX, in `docs/_components/docs-markdown.ts`
+- When you add a new docs component, add a case for it there, or its content is left out of the markdown
+- New docs pages need an entry in `docsNavigation` to get a `.md` route
+
 ## Design System
 
 - Minimal, content-first aesthetic - no visual noise, no unnecessary borders/shadows/decoration

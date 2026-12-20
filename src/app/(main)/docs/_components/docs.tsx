@@ -9,6 +9,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { CopyPage } from "./copy-page";
+import { createDocsMarkdown } from "./docs-markdown";
 import { DocsToc } from "./docs-toc";
 import { DocsSponsors } from "@/components/sponsor-logos";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -34,14 +36,12 @@ interface DocsTitleProps {
 
 function DocsTitle({ title, description, action }: DocsTitleProps) {
   return (
-    <div className="space-y-2">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-        <h1 className="text-foreground text-3xl font-[550] tracking-[-0.03em] md:text-[2rem]/9">
-          {title}
-        </h1>
-        {action}
-      </div>
-      <p className="text-muted-foreground text-lg leading-relaxed">
+    <div className="grid items-center gap-x-6 gap-y-2 sm:grid-cols-[1fr_auto]">
+      <h1 className="text-foreground text-3xl font-[550] tracking-[-0.03em] md:text-[2rem]/9">
+        {title}
+      </h1>
+      <div className="max-sm:order-last max-sm:mt-3">{action}</div>
+      <p className="text-muted-foreground text-lg leading-relaxed text-balance">
         {description}
       </p>
     </div>
@@ -79,8 +79,6 @@ interface DocsLayoutProps {
   prev?: { title: string; href: string };
   next?: { title: string; href: string };
   toc?: TocItem[];
-  /** Shown at the end of the title row. */
-  action?: React.ReactNode;
 }
 
 export function DocsLayout({
@@ -90,14 +88,21 @@ export function DocsLayout({
   prev,
   next,
   toc,
-  action,
 }: DocsLayoutProps) {
   const tocItems = toc ?? collectToc(children);
 
   return (
     <div className="flex min-w-0 flex-1">
       <div className="mx-auto flex max-w-[49rem] min-w-0 flex-1 flex-col pt-10 pb-20 lg:pt-14 lg:pl-8 xl:pr-8">
-        <DocsTitle title={title} description={description} action={action} />
+        <DocsTitle
+          title={title}
+          description={description}
+          action={
+            <CopyPage
+              markdown={createDocsMarkdown({ title, description, children })}
+            />
+          }
+        />
         <div className="mt-12 mb-16 space-y-14 [&>*:has(+[data-slot=docs-note])]:mb-6">
           {children}
         </div>

@@ -5,6 +5,7 @@ type EventName =
   | "copy_block_cli"
   | "copy_block_code"
   | "copy_agent_prompt"
+  | "copy_docs_page"
   | "click_sponsor"
   | "click_sponsor_contact"
   | "click_sponsor_checkout";

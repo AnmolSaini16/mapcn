@@ -36,7 +36,6 @@ export default function InstallationPage() {
       description="How to install and set up mapcn in your project."
       prev={{ title: "Introduction", href: "/docs" }}
       next={{ title: "Skill", href: "/docs/skill" }}
-      action={<AgentPrompt />}
     >
       <DocsSection title="Prerequisites">
         <p>
@@ -53,6 +52,7 @@ export default function InstallationPage() {
           This will install <DocsCode>maplibre-gl</DocsCode> and add the map
           component to your project.
         </p>
+        <AgentPrompt />
         <p>
           Using a strict Content Security Policy? See{" "}
           <TextLink href="/docs/web-worker">Web Worker</TextLink>.
