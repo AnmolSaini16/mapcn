@@ -37,7 +37,7 @@ interface DocsTitleProps {
 function DocsTitle({ title, description, action }: DocsTitleProps) {
   return (
     <div className="grid items-center gap-x-6 gap-y-2 sm:grid-cols-[1fr_auto]">
-      <h1 className="text-foreground text-3xl font-[550] tracking-[-0.03em] md:text-[2rem]/9">
+      <h1 className="text-foreground text-3xl font-medium tracking-[-0.04em] md:text-4xl">
         {title}
       </h1>
       <div className="max-sm:order-last max-sm:mt-3">{action}</div>
@@ -93,7 +93,7 @@ export function DocsLayout({
 
   return (
     <div className="flex min-w-0 flex-1">
-      <div className="mx-auto flex max-w-[49rem] min-w-0 flex-1 flex-col pt-10 pb-20 lg:pt-14 lg:pl-8 xl:pr-8">
+      <div className="mx-auto flex max-w-[49rem] min-w-0 flex-1 flex-col pt-10 pb-20 lg:pt-12 lg:pl-8 xl:pr-8">
         <DocsTitle
           title={title}
           description={description}
@@ -141,7 +141,7 @@ export function DocsLayout({
       </div>
 
       <aside className="hidden w-60 shrink-0 pl-8 xl:block">
-        <div className="sticky top-16 -mx-3 flex max-h-[calc(100svh-7rem)] flex-col gap-8 pt-15">
+        <div className="sticky top-16 -mx-3 flex max-h-[calc(100svh-7rem)] flex-col gap-8 pt-14.5">
           {tocItems.length > 0 && (
             <div className="scroll-fade no-scrollbar min-h-0 overflow-y-auto px-3">
               <DocsToc items={tocItems} />
@@ -168,19 +168,19 @@ export function DocsSection({ title, children }: DocsSectionProps) {
     <section className="scroll-m-24 space-y-5" id={id}>
       {title && (
         <div className="group flex w-fit items-baseline gap-2">
-          <h2 className="text-foreground text-xl font-semibold tracking-tight">
+          <h2 className="text-foreground text-xl font-medium tracking-tight md:text-[1.375rem]">
             {title}
           </h2>
           <a
             href={`#${id}`}
             aria-label={`Link to ${title}`}
-            className="text-muted-foreground/60 hover:text-foreground text-xl font-semibold opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+            className="text-muted-foreground/60 hover:text-foreground text-xl font-medium opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
           >
             #
           </a>
         </div>
       )}
-      <div className="[&_em]:text-muted-foreground space-y-4 leading-[1.75] [&_strong]:font-medium [&>*:has(+[data-slot=docs-block])]:mb-6 [&>[data-slot=docs-block]:not(:last-child)]:mb-6 [&>ol]:list-decimal [&>ol]:space-y-2 [&>ol]:pl-5 [&>ol>li]:leading-[1.75] [&>p]:leading-[1.75] [&>ul]:list-disc [&>ul]:space-y-2 [&>ul]:pl-5 [&>ul>li]:leading-[1.75]">
+      <div className="[&_em]:text-muted-foreground [&_strong]:text-foreground [&>ol]:text-foreground/85 [&>ol]:marker:text-muted-foreground [&>p]:text-foreground/85 [&>ul]:text-foreground/85 [&>ul]:marker:text-muted-foreground space-y-4 leading-[1.75] [&_strong]:font-medium [&>*:has(+[data-slot=docs-block])]:mb-6 [&>[data-slot=docs-block]:not(:last-child)]:mb-6 [&>ol]:list-decimal [&>ol]:space-y-2 [&>ol]:pl-5 [&>ol>li]:leading-[1.75] [&>p]:leading-[1.75] [&>ul]:list-disc [&>ul]:space-y-2 [&>ul]:pl-5 [&>ul>li]:leading-[1.75]">
         {children}
       </div>
     </section>
@@ -231,51 +231,45 @@ interface DocsPropTableProps {
     default?: string;
     description: string;
   }[];
-  title?: string;
 }
 
-export function DocsPropTable({ props, title }: DocsPropTableProps) {
+export function DocsPropTable({ props }: DocsPropTableProps) {
   return (
-    <div className="prop-table space-y-3 [.prop-table+&]:mt-8">
-      {title && <h3 className="text-foreground font-semibold">{title}</h3>}
-      <div className="overflow-hidden">
-        <Table className="[&_tbody_tr:last-child]:border-b [&_td:first-child]:pl-0 [&_td:last-child]:pr-0 [&_th:first-child]:pl-0 [&_th:last-child]:pr-0">
-          <TableHeader>
-            <TableRow>
-              <TableHead className="h-10 text-xs font-medium">Prop</TableHead>
-              <TableHead className="h-10 text-xs font-medium">Type</TableHead>
-              <TableHead className="h-10 text-xs font-medium">
-                Default
-              </TableHead>
-              <TableHead className="h-10 text-xs font-medium">
-                Description
-              </TableHead>
+    <div className="overflow-hidden">
+      <Table className="[&_tbody_tr:last-child]:border-b [&_td:first-child]:pl-0 [&_td:last-child]:pr-0 [&_th:first-child]:pl-0 [&_th:last-child]:pr-0">
+        <TableHeader>
+          <TableRow>
+            <TableHead className="h-10 text-xs font-medium">Prop</TableHead>
+            <TableHead className="h-10 text-xs font-medium">Type</TableHead>
+            <TableHead className="h-10 text-xs font-medium">Default</TableHead>
+            <TableHead className="h-10 text-xs font-medium">
+              Description
+            </TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {props.map((prop) => (
+            <TableRow key={prop.name}>
+              <TableCell className="py-3 align-top">
+                <DocsCode className="text-[13px]">{prop.name}</DocsCode>
+              </TableCell>
+              <TableCell className="py-3 align-top whitespace-normal">
+                <DocsCode className="text-foreground/70 text-xs">
+                  {prop.type}
+                </DocsCode>
+              </TableCell>
+              <TableCell className="py-3 align-top">
+                <DocsCode className="text-foreground/70 text-xs whitespace-normal">
+                  {prop.default ?? "—"}
+                </DocsCode>
+              </TableCell>
+              <TableCell className="text-foreground/70 min-w-[180px] py-3 text-sm leading-relaxed whitespace-normal">
+                {prop.description}
+              </TableCell>
             </TableRow>
-          </TableHeader>
-          <TableBody>
-            {props.map((prop) => (
-              <TableRow key={prop.name}>
-                <TableCell className="py-3 align-top">
-                  <DocsCode className="text-[13px]">{prop.name}</DocsCode>
-                </TableCell>
-                <TableCell className="py-3 align-top whitespace-normal">
-                  <DocsCode className="text-foreground/70 text-xs">
-                    {prop.type}
-                  </DocsCode>
-                </TableCell>
-                <TableCell className="py-3 align-top">
-                  <DocsCode className="text-foreground/70 text-xs whitespace-normal">
-                    {prop.default ?? "—"}
-                  </DocsCode>
-                </TableCell>
-                <TableCell className="text-foreground/70 min-w-[180px] py-3 text-sm leading-relaxed whitespace-normal">
-                  {prop.description}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+          ))}
+        </TableBody>
+      </Table>
     </div>
   );
 }

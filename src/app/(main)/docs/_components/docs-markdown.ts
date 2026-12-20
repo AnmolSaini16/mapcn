@@ -13,7 +13,7 @@ function codeBlock(code: string, language = "tsx") {
   return `\`\`\`${language}\n${code.trim()}\n\`\`\``;
 }
 
-function propTable({ title, props }: Props<typeof DocsPropTable>) {
+function propTable({ props }: Props<typeof DocsPropTable>) {
   const cell = (value: string) => value.replaceAll("|", "\\|");
   const rows = props.map(
     (prop) =>
@@ -21,7 +21,6 @@ function propTable({ title, props }: Props<typeof DocsPropTable>) {
   );
 
   return [
-    ...(title ? [`### ${title}`, ""] : []),
     "| Prop | Type | Default | Description |",
     "| --- | --- | --- | --- |",
     ...rows,

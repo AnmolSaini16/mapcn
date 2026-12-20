@@ -42,7 +42,7 @@ export function DocsSidebar() {
     >
       <SidebarContent
         ref={contentRef}
-        className="scroll-fade no-scrollbar pt-12 pb-10"
+        className="scroll-fade no-scrollbar pt-11 pb-10"
       >
         {docsNavigation.map((group) => (
           <SidebarGroup key={group.title}>
