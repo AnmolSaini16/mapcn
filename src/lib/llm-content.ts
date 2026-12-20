@@ -94,6 +94,10 @@ function getComponentDocs() {
   });
 }
 
+function markdownHref(href: string) {
+  return href.startsWith("/docs/") ? `${href}.md` : href;
+}
+
 export function getRegistryItem(name: string) {
   return typedRegistry.items.find((entry) => entry.name === name);
 }
@@ -147,7 +151,7 @@ ${createBasemapMarkdown()}
 
 Install once with ${code(mapInstallCommand)}, then import these APIs from ${code("@/components/ui/map")}:
 
-${components.map((item) => `- [${item.title}](${item.href}) - ${item.description}`).join("\n")}
+${components.map((item) => `- [${item.title}](${markdownHref(item.href)}) - ${item.description}`).join("\n")}
 
 ## Blocks
 
