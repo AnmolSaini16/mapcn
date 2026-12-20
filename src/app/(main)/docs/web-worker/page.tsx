@@ -20,7 +20,7 @@ export default function WebWorkerPage() {
   return (
     <DocsLayout
       title="Web Worker"
-      description="Allow the MapLibre worker under a strict CSP, or host it yourself."
+      description="Allow the worker under a strict CSP, or host it yourself."
       prev={{ title: "Using MapLibre", href: "/docs/advanced-usage" }}
     >
       <DocsSection>

@@ -28,7 +28,7 @@ export default function BasemapsPage() {
   return (
     <DocsLayout
       title="Basemaps"
-      description="Choose what sits underneath your data, and get it ready for production."
+      description="Choose what sits under your data and take it to production."
       prev={{ title: "Styling", href: "/docs/styling" }}
       next={{ title: "Using MapLibre", href: "/docs/advanced-usage" }}
     >

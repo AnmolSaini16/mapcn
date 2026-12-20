@@ -26,7 +26,7 @@ export default function ClustersPage() {
   return (
     <DocsLayout
       title="Clusters"
-      description="Group thousands of nearby points into counts that split as you zoom in."
+      description="Group nearby points into counts that split as you zoom in."
       prev={{ title: "Dot Map", href: "/docs/dot-map" }}
       next={{ title: "Styling", href: "/docs/styling" }}
     >

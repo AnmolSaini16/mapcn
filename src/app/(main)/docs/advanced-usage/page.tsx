@@ -70,7 +70,7 @@ export default function AdvancedPage() {
   return (
     <DocsLayout
       title="Using MapLibre"
-      description="Access the underlying MapLibre GL instance for advanced customization."
+      description="Use the MapLibre GL instance directly for custom features."
       prev={{ title: "Basemaps", href: "/docs/basemaps" }}
       next={{ title: "Web Worker", href: "/docs/web-worker" }}
     >

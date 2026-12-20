@@ -32,7 +32,7 @@ export default function ArcsPage() {
   return (
     <DocsLayout
       title="Arcs"
-      description="Curved lines between two places, for flights, shipping, or any connection."
+      description="Curved lines between places, like flights or shipping routes."
       prev={{ title: "Routes", href: "/docs/routes" }}
       next={{ title: "GeoJSON", href: "/docs/geojson" }}
     >
