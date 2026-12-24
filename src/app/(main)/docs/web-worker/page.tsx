@@ -6,9 +6,7 @@ import { CodeBlock } from "../_components/code-block";
 const cspCode = `script-src 'self' https://unpkg.com;
 worker-src 'self' blob:;`;
 
-const selfHostWorkerCode = `cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs \\
-   node_modules/maplibre-gl/dist/maplibre-gl-shared.mjs \\
-   public/`;
+const selfHostWorkerCode = `cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/`;
 
 const workerUrlCode = `lib.setWorkerUrl("/maplibre-gl-worker.mjs");`;
 
@@ -39,8 +37,8 @@ export default function WebWorkerPage() {
 
       <DocsSection title="Self-Hosting">
         <p>
-          To serve the worker yourself, copy both files into{" "}
-          <DocsCode>public/</DocsCode> - they must sit side by side:
+          To serve the worker yourself, copy it into{" "}
+          <DocsCode>public/</DocsCode>. This needs MapLibre 6.13 or newer:
         </p>
         <CodeBlock
           code={selfHostWorkerCode}
